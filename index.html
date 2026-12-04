@@ -1190,7 +1190,74 @@
     white-space: nowrap;
     transition: all 0.2s;
   }
-  .save-file-btn:hover { background: #e0b530; transform: scale(1.03); }</style>
+  .save-file-btn:hover { background: #e0b530; transform: scale(1.03); }
+  /* ===== GRAMMAR TAB (د. بلال الشريف - Grammatik A1/A2) ===== */
+  .g-tabs { display:flex; gap:6px; overflow-x:auto; padding-bottom:8px; margin-bottom:16px; scrollbar-width:thin; border-bottom:1px solid var(--border); }
+  .g-tabs::-webkit-scrollbar { height:4px; }
+  .g-tab { flex-shrink:0; padding:9px 14px; min-height:40px; border-radius:10px 10px 0 0; background:var(--surface); border:1.5px solid var(--border); border-bottom:none; color:var(--text2); font-size:0.82rem; font-weight:600; cursor:pointer; font-family:'Tajawal',sans-serif; transition:color .2s, border-color .2s; white-space:nowrap; }
+  .g-tab:hover, .g-tab:focus-visible { color:var(--accent); border-color:var(--accent); outline:none; }
+  .g-tab.active { background:var(--bg); color:var(--accent); border-color:var(--accent); border-bottom:2px solid var(--bg); margin-bottom:-1px; position:relative; z-index:1; }
+  .g-sub { display:none; }
+  .g-sub.active { display:block; animation:fadeIn .25s ease; }
+  .g-card { background:var(--surface); border:1.5px solid var(--border); border-radius:var(--radius); padding:14px 16px; margin-bottom:14px; line-height:1.8; font-size:0.9rem; }
+  .g-card h4 { color:var(--accent); font-size:0.95rem; margin-bottom:8px; }
+  .g-card p + p { margin-top:6px; }
+  .g-note { background:rgba(78,205,196,0.07); border:1px solid rgba(78,205,196,0.25); border-radius:10px; padding:10px 14px; font-size:0.84rem; color:var(--text); margin-bottom:14px; line-height:1.8; }
+  .g-warn { background:rgba(245,200,66,0.07); border-color:rgba(245,200,66,0.3); }
+  .g-wrap { overflow-x:auto; margin-bottom:16px; -webkit-overflow-scrolling:touch; }
+  .g-table { width:100%; border-collapse:collapse; font-size:0.82rem; }
+  .g-table th { background:var(--surface2); color:var(--text2); font-weight:600; padding:8px 10px; border:1px solid var(--border); text-align:right; white-space:nowrap; }
+  .g-table td { padding:7px 10px; border:1px solid var(--border); vertical-align:top; }
+  .g-table td.c, .g-table th.c { text-align:center; }
+  .g-table tr:hover td { background:rgba(245,200,66,0.04); }
+  .g-end { color:var(--accent3); font-weight:800; direction:ltr; unicode-bidi:isolate; }
+  .de { direction:ltr; unicode-bidi:isolate; font-weight:700; color:var(--accent2); cursor:pointer; border-bottom:1px dotted rgba(78,205,196,0.4); }
+  .de:hover, .de:focus-visible { color:var(--accent); outline:none; }
+  .de.plain { color:var(--text); }
+  .g-ar { color:var(--text2); }
+  .g-art-der { color:#5DADE2; } .g-art-die { color:#FF6B6B; } .g-art-das { color:#2ECC71; }
+  .g-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:8px; margin-bottom:16px; }
+  .g-item { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:8px 12px; display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:0.85rem; }
+  .g-q { background:var(--surface); border:1.5px solid var(--border); border-radius:12px; margin-bottom:8px; }
+  .g-q summary { padding:11px 14px; cursor:pointer; font-size:0.88rem; list-style:none; display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; }
+  .g-q summary::-webkit-details-marker { display:none; }
+  .g-q summary .n { color:var(--accent); font-weight:800; min-width:24px; }
+  .g-q[open] { border-color:var(--accent); }
+  .g-q .a { padding:0 14px 12px 14px; border-top:1px solid var(--border); padding-top:10px; font-size:0.85rem; line-height:1.9; }
+  .g-ex-row { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; background:var(--surface); border:1.5px solid var(--border); border-radius:10px; padding:8px 12px; margin-bottom:6px; transition:border-color .2s; }
+  .g-ex-row.ok { border-color:var(--green); }
+  .g-ex-row.bad { border-color:var(--red); }
+  .g-ex-row .w { font-size:0.95rem; }
+  .g-ex-row .fb { font-size:0.78rem; color:var(--text2); width:100%; }
+  .g-ex-row.ok .fb { color:var(--green); } .g-ex-row.bad .fb { color:var(--red); }
+  .g-btns { display:flex; gap:6px; direction:ltr; }
+  .g-btn { min-width:48px; min-height:40px; padding:6px 12px; border-radius:8px; border:1.5px solid var(--border); background:var(--surface2); color:var(--text); font-family:'Tajawal',sans-serif; font-weight:700; font-size:0.85rem; cursor:pointer; transition:border-color .15s, transform .1s; }
+  .g-btn:hover, .g-btn:focus-visible { border-color:var(--accent); outline:none; }
+  .g-btn:active { transform:scale(0.97); }
+  .g-btn:disabled { opacity:.55; cursor:default; transform:none; }
+  .g-btn.pick-ok { background:rgba(46,204,113,0.15); border-color:var(--green); color:var(--green); }
+  .g-btn.pick-bad { background:rgba(231,76,60,0.15); border-color:var(--red); color:var(--red); }
+  .g-btn.primary { background:var(--accent); color:#1a1a1a; border-color:var(--accent); }
+  .g-score { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px; font-size:0.85rem; color:var(--text2); }
+  .g-score b { color:var(--accent); font-size:1.05rem; }
+  .g-input { width:100%; min-height:40px; background:var(--surface2); border:1.5px solid var(--border); border-radius:8px; color:var(--text); padding:6px 10px; font-size:0.9rem; direction:ltr; text-align:left; font-family:inherit; }
+  .g-input:focus { border-color:var(--accent); outline:none; }
+  .g-input.ok { border-color:var(--green); } .g-input.bad { border-color:var(--red); }
+  .g-select { min-height:40px; background:var(--surface2); border:1.5px solid var(--border); border-radius:8px; color:var(--text); padding:6px 10px; font-family:'Tajawal',sans-serif; font-size:0.9rem; }
+  .g-label { display:block; font-size:0.8rem; color:var(--text2); margin-bottom:4px; }
+  .g-hint { font-size:0.75rem; color:var(--red); margin-top:3px; min-height:1em; direction:ltr; text-align:left; }
+  .g-quote { text-align:center; font-size:0.95rem; padding:12px; border-top:1px solid var(--border); }
+  .g-quote .g-ar { display:block; font-size:0.82rem; margin-top:2px; }
+  .g-text { direction:ltr; text-align:left; line-height:2; font-size:0.92rem; }
+  .g-wa { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+  .g-wa > div { background:var(--surface); border:1.5px solid var(--border); border-radius:12px; padding:10px 12px; font-size:0.82rem; }
+  .g-wa h5 { color:var(--accent2); font-size:0.85rem; margin-bottom:6px; }
+  #gw-table tr[data-rev="0"] td.sol > span { visibility:hidden; }
+  #gw-table tr[data-rev="0"] td.sol::before { content:'؟'; color:var(--text2); }
+  #gw-table td.sol { min-width:70px; }
+  @media (max-width:560px) { .g-wa { grid-template-columns:1fr; } .g-table { font-size:0.76rem; } }
+  @media (prefers-reduced-motion: reduce) { .g-sub.active { animation:none; } }
+</style>
 </head>
 <body>
 
@@ -1228,6 +1295,9 @@
   <div class="tab" onclick="switchTab('phonetics', this)">
     <span class="tab-icon">🎵</span>الأصوات
   </div>
+  <div class="tab" onclick="switchTab('grammar', this)">
+    <span class="tab-icon">📘</span>القواعد
+  </div>
   <div class="tab" onclick="switchTab('vocab', this)">
     <span class="tab-icon">📖</span>مفردات + ترجمة
   </div>
@@ -1257,6 +1327,13 @@
   <div class="detail-card" id="detail-card">
     <p style="color:var(--text2);font-size:14px;margin:0;text-align:center;">اضغط على أي حرف لتشوف تفاصيله 👆</p>
   </div>
+</div>
+
+<!-- GRAMMAR TAB (نوطة د. بلال الشريف: Grammatik A1/A2) -->
+<div id="sec-grammar" class="section">
+  <div class="g-note" style="text-align:center;"><b dir="ltr">Grammatik A1 - A2</b> · <span dir="ltr">Kursleiter: Dr. Bilal al-Shareef</span> · <span dir="ltr">Datum: 18. September 2023</span></div>
+  <div class="g-tabs" id="g-tabs" role="tablist" aria-label="أقسام القواعد"></div>
+  <div id="g-body"></div>
 </div>
 
 <!-- QUIZ TAB -->
@@ -2214,7 +2291,7 @@
 
   <div style="text-align:center;margin-top:14px;padding:14px;background:var(--surface2);border-radius:12px;border:1px dashed var(--border);">
     <div style="font-size:0.88rem;color:var(--text2);margin-bottom:8px;">🔎 بدك تشوف القاموس الكامل بـ 600 كلمة؟</div>
-    <button onclick="switchTab('dictionary', document.querySelectorAll('.tab')[3])"
+    <button onclick="switchTab('dictionary', document.querySelectorAll('.tab')[4])"
       style="background:var(--accent);color:#000;border:none;border-radius:10px;padding:10px 20px;font-family:'Tajawal',sans-serif;font-size:0.88rem;font-weight:700;cursor:pointer;">
       📚 افتح القاموس الكامل
     </button>
@@ -3281,10 +3358,11 @@ function switchTab(name, clickedTab) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.getElementById('sec-' + name).classList.add('active');
   const tabs = document.querySelectorAll('.tab');
-  const names = ['letters', 'phonetics', 'vocab', 'dictionary', 'quiz', 'saved'];
+  const names = ['letters', 'phonetics', 'grammar', 'vocab', 'dictionary', 'quiz', 'saved'];
   const idx = names.indexOf(name);
   if (idx >= 0) tabs[idx].classList.add('active');
 
+  if (name === 'grammar' && window.initGrammar) initGrammar();
   if (name === 'quiz') startQuiz();
   if (name === 'saved') { renderSaved(); updateProgress(); }
   if (name === 'vocab') { setTimeout(() => renderVocab(), 50); }
@@ -3312,7 +3390,7 @@ function switchSubTab(name, clickedTab) {
 
 // Fix tab click handlers
 document.querySelectorAll('.tab').forEach((tab, i) => {
-  const names = ['letters', 'phonetics', 'vocab', 'dictionary', 'quiz', 'saved'];
+  const names = ['letters', 'phonetics', 'grammar', 'vocab', 'dictionary', 'quiz', 'saved'];
   tab.onclick = () => switchTab(names[i], tab);
 });
 
@@ -5134,5 +5212,650 @@ setTimeout(() => {
 
 <!-- بيانات التقدم محفوظة هنا — لا تحذف هذا السطر -->
 <script id="de-embedded-data" type="application/json">{}</script>
+<script>
+// =====================================================================
+// GRAMMATIK A1/A2: من نوطة د. بلال الشريف (2023)
+// كل محتوى النوطة من صفحة 2 إلى 37، مع تمارين تفاعلية وحلولها
+// =====================================================================
+(function () {
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  // German text: LTR, clickable for pronunciation
+  const D = (t, say) => `<span class="de" lang="de" dir="ltr" tabindex="0" role="button" data-say="${esc(say || t)}">${esc(t)}</span>`;
+  const A = t => `<span class="g-ar">${t}</span>`;
+  const artCls = a => a === 'der' ? 'g-art-der' : a === 'die' ? 'g-art-die' : a === 'das' ? 'g-art-das' : '';
+  const N = (art, w, ar) => `<span dir="ltr" style="unicode-bidi:isolate;"><span class="${artCls(art)}" style="font-weight:800;">${art}</span> ${D(w, art + ' ' + w)}</span>${ar ? ' ' + A('(' + ar + ')') : ''}`;
+  const table = (head, rows, opts = {}) => `<div class="g-wrap"><table class="g-table"${opts.ltr ? ' dir="ltr"' : ''}><thead><tr>${head.map(h => `<th${opts.center ? ' class="c"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${opts.center && i > 0 ? ' class="c"' : ''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const card = (title, body) => `<div class="g-card">${title ? `<h4>${title}</h4>` : ''}${body}</div>`;
+  const note = (t, warn) => `<div class="g-note${warn ? ' g-warn' : ''}">${t}</div>`;
+  const title = (t, mt) => `<div class="section-title"${mt ? ' style="margin-top:20px;"' : ''}>${t}</div>`;
+  const pairs = list => `<div class="g-grid">${list.map(([de, ar]) => `<div class="g-item">${D(de)}${A(ar)}</div>`).join('')}</div>`;
+
+  // ---------------------------------------------------------------
+  // 1) التعارف
+  // ---------------------------------------------------------------
+  const secIntro = () => title('👋 المحادثة الأولى: التعريف بالنفس') +
+    note('المهارة الأولى لتعلم أي لغة هي <b>التعريف بالنفس</b>. تبدأ عادةً بالتحية، ثم الاسم، ثم البلد الذي أتى منه الشخص، وأخيراً اللغات التي يتحدثها.<br>السؤال الأول: ' + D('Sprechen Sie Deutsch?') + ' ' + A('هل تتحدث الألمانية؟')) +
+    card('Die Begrüßungen (التحيات)', pairs([
+      ['Guten Morgen!', 'صباح الخير'], ['Guten Tag!', 'نهارك سعيد'], ['Guten Abend!', 'مساء الخير'],
+      ['Hallo!', 'مرحباً'], ['Willkommen!', 'أهلاً'], ['Herzlich willkommen!', 'أهلاً وسهلاً']
+    ]) + `<p>${A('الشكل المختصر للتحيات:')} ${D('Morgen!')} · ${D('Tag!')} · ${D('Abend!')} · ${D('Nacht!')}</p>`) +
+    card('Die Verabschiedung (الوداع)', pairs([
+      ['Gute Nacht!', 'تصبح على خير'], ['Tschüss!', 'وداعاً'], ['Auf Wiedersehen!', 'إلى اللقاء'],
+      ['Auf Wiederhören!', 'إلى اللقاء (حصراً في نهاية المكالمة الهاتفية)'], ['Pass auf dich auf!', 'دير بالك على حالك']
+    ])) +
+    card('Beispiele (أمثلة)',
+      `<p class="g-text">${D('Guten Morgen. Mein Name ist Rana Manssor. Ich komme aus Syrien. Ich spreche Arabisch, Englisch und ein bisschen Deutsch.')}</p>
+       <p>${A('ein bisschen = قليلاً')}</p>
+       <p class="g-text" style="margin-top:10px;">${D('Hallo. Ich heiße Anna. Ich komme aus Deutschland. Ich spreche Deutsch und Englisch.')}</p>`) +
+    card('Und Sie? (وأنت؟) اكتب تعريفك وجرّب نطقه',
+      `<div style="display:grid;gap:8px;">
+        <div><label class="g-label" for="gi-name">Mein Name ist …</label><input class="g-input" id="gi-name" placeholder="Mohammad"></div>
+        <div><label class="g-label" for="gi-land">Ich komme aus …</label><input class="g-input" id="gi-land" placeholder="Syrien"></div>
+        <div><label class="g-label" for="gi-spr">Ich spreche …</label><input class="g-input" id="gi-spr" placeholder="Arabisch und ein bisschen Deutsch"></div>
+        <button class="g-btn primary" type="button" id="gi-say">🔊 اسمع تعريفي</button>
+        <p class="g-text" id="gi-out" style="color:var(--accent2);"></p>
+      </div>`);
+
+  // ---------------------------------------------------------------
+  // 2) أهم الأسئلة (29 سؤال)
+  // ---------------------------------------------------------------
+  const QS = [
+    ['Wie heißen Sie?', 'ما اسم حضرتك؟', ['Ich heiße ____.']],
+    ['Wie ist Ihr Name?', 'ما هو اسمك؟', ['Mein Name ist ____.']],
+    ['Wer sind Sie?', 'من تكون حضرتك؟', ['Ich bin ____.']],
+    ['Wie ist Ihr Vorname / Nachname?', 'ما اسمك الأول / اسم عائلتك؟', ['Mein Vorname ist ____.', 'Mein Nachname ist ____.']],
+    ['Wie ist Ihre Telefonnummer?', 'ما هو رقم هاتفك؟', ['Meine Telefonnummer ist 0123456789.']],
+    ['Wie ist Ihre Adresse?', 'ما هو عنوانك؟', ['Meine Adresse ist Straße, Nummer.']],
+    ['Wie alt sind Sie?', 'كم عمرك؟', ['Ich bin 27 (Jahre alt).']],
+    ['Sind Sie verheiratet?', 'هل أنت متزوج؟', ['Ich bin verheiratet.', 'Ich bin ledig.', 'Ich bin geschieden.', 'Ich bin verwitwet.'], 'verheiratet = متزوج/ة · ledig = أعزب/عزباء · geschieden = مطلق/ة · verwitwet = أرمل/ة'],
+    ['Haben Sie Kinder?', 'هل لديك أطفال؟', ['Ich habe ein Kind.', 'Ich habe zwei Kinder.', 'Ich habe keine Kinder.']],
+    ['Sprechen Sie Deutsch?', 'هل تتحدث الألمانية؟', ['Ja, ich spreche Deutsch.']],
+    ['Welche Sprachen sprechen Sie?', 'أي اللغات تتحدث؟', ['Ich spreche Arabisch, Englisch und ein bisschen Deutsch.']],
+    ['Was ist Ihre Muttersprache?', 'ما هي لغتك الأم؟', ['Meine Muttersprache ist Arabisch.']],
+    ['Wie spät ist es?', 'كم الساعة؟', ['Es ist drei Uhr.']],
+    ['Wo wohnen / leben Sie?', 'أين تسكن / تعيش؟', ['Ich wohne in Damaskus.', 'Ich lebe in Damaskus.']],
+    ['Woher kommen Sie?', 'من أين أتيت؟', ['Ich komme aus Syrien.']],
+    ['Leben Sie allein?', 'هل تعيش لوحدك؟', ['Ich lebe allein.', 'Ich lebe mit meiner Familie.']],
+    ['Was sind Ihre Hobbys?', 'ما هي هواياتك؟', ['Meine Hobbys sind Lesen und Kochen.']],
+    ['Buchstabieren Sie Ihren Namen.', 'هجِّئ اسمك.', ['B - I - L - A - L']],
+    ['Wie heißt dein Lehrer?', 'ما اسم أستاذك؟', ['Mein Lehrer heißt Bilal.']],
+    ['Wo sind Sie geboren?', 'أين وُلدت؟', ['Ich bin in Damaskus geboren.']],
+    ['Wann sind Sie geboren?', 'متى وُلدت؟', ['Ich bin am fünften Januar 1991 geboren.']],
+    ['Zählen Sie bis zehn.', 'عُدّ حتى العشرة.', ['eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn']],
+    ['Wie heißt Ihr Mann?', 'ما اسم زوجك؟', ['Mein Mann heißt ____.']],
+    ['Wie heißt Ihre Frau?', 'ما اسم زوجتك؟', ['Meine Frau heißt ____.']],
+    ['Wie geht es Ihnen?', 'كيف حالك؟', ['Danke, gut.', 'Mir geht es gut.', 'Mir geht es schlecht.'], 'انتبه: لا نقول <b>Ich bin gut</b> للتعبير عن الحال، بل <b>Mir geht es gut</b>.'],
+    ['Was studieren Sie?', 'ماذا تدرس؟', ['Ich studiere Germanistik.', 'Ich studiere Mathe.', 'Ich studiere Medizin.', 'Ich studiere Ökonomie.', 'Ich studiere Psychologie.'], 'Germanistik = علوم اللغة الألمانية · Mathe = الرياضيات · Medizin = الطب · Ökonomie = الاقتصاد · Psychologie = علم النفس'],
+    ['Was sind Sie von Beruf?', 'ما هي مهنتك؟', ['Ich bin Arzt von Beruf.', 'Ich bin Student.', 'Ich bin Studentin.', 'Ich bin Lehrer von Beruf.', 'Ich bin Fahrer von Beruf.', 'Ich bin Apotheker von Beruf.', 'Ich bin Zahnarzt von Beruf.'], 'Arzt = طبيب · Student/in = طالب/ة جامعي/ة · Lehrer = معلم · Fahrer = سائق · Apotheker = صيدلاني · Zahnarzt = طبيب أسنان'],
+    ['Was ist Ihr Mann von Beruf?', 'ما هي مهنة زوجك؟', ['Mein Mann ist Arzt von Beruf.', 'Mein Mann ist Lehrer von Beruf.', 'Mein Mann ist Polizist von Beruf.']],
+    ['Haben Sie Geschwister?', 'هل لديك إخوة؟', ['Ich habe einen Bruder.', 'Ich habe eine Schwester.', 'Ich habe keinen Bruder.', 'Ich habe zwei Brüder.', 'Ich habe drei Schwestern.']]
+  ];
+  const secFragen = () => title('❓ أهم الأسئلة في اللغة الألمانية (29 سؤالاً)') +
+    note('اضغط على السؤال لتظهر الإجابات. اضغط على أي جملة ألمانية لتسمعها 🔊') +
+    QS.map((q, i) => `<details class="g-q"><summary><span class="n">${i + 1}</span>${D(q[0])} ${A(q[1])}</summary><div class="a">${q[2].map(a => '● ' + D(a)).join('<br>')}${q[3] ? `<p class="g-ar" style="margin-top:6px;font-size:0.8rem;">${q[3]}</p>` : ''}</div></details>`).join('') +
+    note(D('Seit einem Monat lerne ich Deutsch.') + ' ' + A('منذ شهر أتعلم الألمانية.'));
+
+  // ---------------------------------------------------------------
+  // 3) أقسام الكلام
+  // ---------------------------------------------------------------
+  const secWortarten = () => title('🧩 Wortarten: أقسام الكلام') +
+    `<div class="g-wa">
+      <div><h5>flektierbar (تتغير)</h5>${A('Konjugation (تصريف):')} ${D('Verb')}<br>${A('Deklination (إعراب):')} ${D('Nomen')}, ${D('Artikel')}, ${D('Pronomen')}, ${D('Adjektive')}, ${D('Numerale')}</div>
+      <div><h5>unflektierbar (لا تتغير)</h5>${D('Adverbien')}, ${D('Präpositionen')}, ${D('Konjunktionen')}, ${D('Interjektionen')}</div>
+    </div>` +
+    table(['النوع', 'الاسم الألماني', 'أمثلة'], [
+      [D('Nomen'), D('Hauptwörter', 'Hauptwörter'), D('Frau, Katze, Blume')],
+      [D('Artikel'), D('Begleiter'), D('der, die, das, ein, eine')],
+      [D('Adjektive'), D('Eigenschaftswörter'), D('schön, intelligent, lustig')],
+      [D('Pronomen'), D('Fürwörter'), D('ich, mein, mir, mich')],
+      [D('Numerale'), D('Zahlwörter'), D('drei, dritter, ein Drittel')],
+      [D('Verben'), D('Zeitwörter'), D('schlafen, schreiben, haben')],
+      [D('Adverbien'), D('Umstandswörter'), D('heute, hier, gerne')],
+      [D('Präpositionen'), D('Verhältniswörter'), D('in, unter, wegen')],
+      [D('Konjunktionen'), D('Bindewörter'), D('und, oder, weil, nachdem')],
+      [D('Interjektionen'), D('Ausrufewörter'), D('ach, aua, oh, pfui')]
+    ]);
+
+  // ---------------------------------------------------------------
+  // 4) الضمائر
+  // ---------------------------------------------------------------
+  const PRON_EX = [
+    { s: 'Der Schrank ist teuer. ___ kommt aus Italien.', a: 'Er', why: 'der Schrank → er' },
+    { s: 'Das Regal ist teuer. ___ kostet 49 Euro.', a: 'Es', why: 'das Regal → es' },
+    { s: 'Die Lampe ist neu. ___ ist modern.', a: 'Sie', why: 'die Lampe → sie' },
+    { s: 'Ich kaufe vier Stühle. ___ kosten 100 Euro.', a: 'Sie', why: 'die Stühle (Plural) → sie' },
+    { s: 'Das Messer ist scharf. ___ ist aus Deutschland.', a: 'Es', why: 'das Messer → es' },
+    { s: 'Der Löffel ist klein. ___ ist aus Silber.', a: 'Er', why: 'der Löffel → er' }
+  ];
+  const secPronomen = () => title('👤 Personalpronomen: الضمائر الشخصية') +
+    table(['الضمير', 'المعنى'], [
+      [D('ich'), 'أنا'], [D('du'), 'أنتَ، أنتِ'], [D('er'), 'هو'], [D('es'), 'للشخص أو الشيء الحيادي'], [D('sie'), 'هي'],
+      [D('wir'), 'نحن'], [D('ihr'), 'أنتما، أنتم، أنتنّ'], [D('sie'), 'هما، هم، هنّ'], [D('Sie'), 'حضرتك، حضرتكم (صيغة الاحترام)']
+    ]) +
+    title('ترتيب الضمائر وفقاً للأشخاص (Pronomen für Personen)', true) +
+    table(['', 'Singular (المفرد)', 'Plural (الجمع)'], [
+      ['1. Person (المتكلم)', D('ich'), D('wir')],
+      ['2. Person (المخاطب)', D('du'), D('ihr')],
+      ['3. Person (الغائب)', D('er') + ' · ' + D('es') + ' · ' + D('sie'), D('sie')],
+      ['صيغة الاحترام', D('Sie'), D('Sie')]
+    ], { center: true }) +
+    card('أمثلة', ['Bilal kommt aus Damaskus. Er ist 33 Jahre alt.', 'Rahaf kommt aus Homs. Sie ist auch 33 Jahre alt.', 'Bilal und Rahaf kommen aus Syrien. Sie sind beide 33 Jahre alt.'].map(s => '• ' + D(s)).join('<br>')) +
+    title('Pronomen für Sachen: الضمائر للأشياء', true) +
+    table(['الجنس', 'مثال', 'الضمير'], [
+      ['Maskulinum (M) مذكر', N('der', 'Löffel', 'ملعقة'), D('er')],
+      ['Neutrum (N) محايد', N('das', 'Messer', 'سكين'), D('es')],
+      ['Femininum (F) مؤنث', N('die', 'Gabel', 'شوكة'), D('sie')],
+      ['Plural (Pl) جمع', N('die', 'Tassen', 'فناجين'), D('sie')]
+    ]) +
+    title('✍️ Übungen: ضع الضمير المناسب', true) +
+    `<div class="g-score"><span>الصحيح: <b id="gp-score">0</b> / ${PRON_EX.length}</span><button class="g-btn" type="button" data-reset="pron">↺ إعادة</button></div>` +
+    `<div id="gp-list">${PRON_EX.map((e, i) => `<div class="g-ex-row" data-i="${i}"><span class="w" dir="ltr" lang="de" style="font-weight:700;">${esc(e.s)}</span><span class="g-btns">${['Er', 'Es', 'Sie'].map(o => `<button class="g-btn" type="button" data-pron="${o}">${o}</button>`).join('')}</span><span class="fb"></span></div>`).join('')}</div>` +
+    title('Personalpronomen in den Fällen: الرفع والنصب والجر', true) +
+    table(['Nominativ (الرفع)', 'Akkusativ (النصب)', 'Dativ (الجر)'], [
+      ['ich', 'mich', 'mir'], ['du', 'dich', 'dir'], ['er', 'ihn', 'ihm'], ['es', 'es', 'ihm'], ['sie', 'sie', 'ihr'],
+      ['wir', 'uns', 'uns'], ['ihr', 'euch', 'euch'], ['sie', 'sie', 'ihnen'], ['Sie', 'Sie', 'Ihnen']
+    ].map(r => r.map(x => D(x))), { center: true }) +
+    card('انتبه!',
+      `<p>Akkusativ: ${D('Ich liebe du.', 'Ich liebe du')} ❌ ${A('أنا أحب أنتَ')}<br>${D('Ich liebe dich.')} ✅ ${A('أنا أحبك')}</p>
+       <p>Dativ: ${D('Ich gehe mit du.', 'Ich gehe mit du')} ❌ ${A('أنا أذهب مع أنتَ')}<br>${D('Ich gehe mit dir.')} ✅ ${A('أنا أذهب معك')}</p>`);
+
+  // ---------------------------------------------------------------
+  // 5) التصريف
+  // ---------------------------------------------------------------
+  const PR = ['ich', 'du', 'er, es, sie', 'wir', 'ihr', 'sie / Sie'];
+  const V = {
+    gehen: ['يذهب', 'gehe gehst geht gehen geht gehen'],
+    ändern: ['يغيّر', 'ändere änderst ändert ändern ändert ändern'],
+    leben: ['يعيش', 'lebe lebst lebt leben lebt leben'],
+    lieben: ['يحب', 'liebe liebst liebt lieben liebt lieben'],
+    finden: ['يجد', 'finde findest findet finden findet finden'],
+    warten: ['ينتظر', 'warte wartest wartet warten wartet warten'],
+    öffnen: ['يفتح', 'öffne öffnest öffnet öffnen öffnet öffnen'],
+    atmen: ['يتنفس', 'atme atmest atmet atmen atmet atmen'],
+    reisen: ['يسافر', 'reise reist reist reisen reist reisen'],
+    heißen: ['يُدعى', 'heiße heißt heißt heißen heißt heißen'],
+    tanzen: ['يرقص', 'tanze tanzt tanzt tanzen tanzt tanzen'],
+    mixen: ['يخلط', 'mixe mixt mixt mixen mixt mixen'],
+    sammeln: ['يجمع', 'sammle sammelst sammelt sammeln sammelt sammeln'],
+    sein: ['يكون', 'bin bist ist sind seid sind'],
+    haben: ['يمتلك', 'habe hast hat haben habt haben'],
+    werden: ['يصبح (ويُستخدم للمبني للمجهول والمستقبل)', 'werde wirst wird werden werdet werden'],
+    beißen: ['يعض', 'beiße beißt beißt beißen beißt beißen'],
+    antworten: ['يجيب', 'antworte antwortest antwortet antworten antwortet antworten'],
+    fragen: ['يسأل', 'frage fragst fragt fragen fragt fragen'],
+    baden: ['يستحم (في البانيو)', 'bade badest badet baden badet baden'],
+    duschen: ['يتدوّش', 'dusche duschst duscht duschen duscht duschen'],
+    spielen: ['يلعب', 'spiele spielst spielt spielen spielt spielen'],
+    lachen: ['يضحك', 'lache lachst lacht lachen lacht lachen'],
+    lächeln: ['يبتسم', 'lächle lächelst lächelt lächeln lächelt lächeln'],
+    singen: ['يغني', 'singe singst singt singen singt singen']
+  };
+  const conjTable = (verbs, endings) => table(
+    ['', ...(endings ? ['النهاية'] : []), ...verbs.map(v => `${D(v)}<br>${A(V[v][0])}`)],
+    PR.map((p, i) => [`<b>${p}</b>`, ...(endings ? [`<span class="g-end">${endings[i]}</span>`] : []), ...verbs.map(v => D(V[v][1].split(' ')[i], p.split(/[ ,/]/)[0] + ' ' + V[v][1].split(' ')[i]))]),
+    { center: true });
+  const DRILL = ['beißen', 'antworten', 'fragen', 'baden', 'duschen', 'spielen', 'lachen', 'lächeln', 'singen', 'sein', 'haben', 'werden'];
+  const secKonj = () => title('🔁 Die Konjugation: تصريف الأفعال') +
+    card('تصريف الفعل النظامي',
+      `<p>• معنى التصريف: اختيار "فردة الجراب" المناسبة لكل ضمير 🧦</p>
+       <p>• كل الأفعال في الألمانية تنتهي إما بـ <b dir="ltr">-n</b> أو بـ <b dir="ltr">-en</b>، وتسمى صيغة المصدر ${D('Infinitiv')}. أمثلة: ${D('gehen')} ${A('(يذهب)')}، ${D('ändern')} ${A('(يغيّر)')}</p>
+       <p>• الـ ${D('Stamm')} (جذر الفعل) هو ما يبقى بعد حذف <b dir="ltr">-n</b> أو <b dir="ltr">-en</b>: <span dir="ltr">geh|en → <b>geh</b></span>، <span dir="ltr">änder|n → <b>änder</b></span></p>
+       <p>• لكي نصرّف الفعل: نكتب الـ Stamm ونضيف النهاية المناسبة لكل ضمير حسب الجدول.</p>`) +
+    conjTable(['gehen', 'ändern', 'leben', 'lieben'], ['-e', '-st', '-t', '= Infinitiv', '-t', '= Infinitiv']) +
+    note('<b>نستنتج من الجدول:</b><br>1. تصريف <b dir="ltr">er, es, sie</b> هو "نسخ لصق" لتصريف <b dir="ltr">ihr</b> (إضافة <b dir="ltr">-t</b>).<br>2. تصريف <b dir="ltr">wir</b> و <b dir="ltr">sie/Sie</b> هو "نسخ لصق" للمصدر (Infinitiv).') +
+    title('بعض الحالات الخاصة', true) +
+    card('1) الـ Stamm ينتهي بـ d, t, n, m',
+      `<p>نضيف حرف <b dir="ltr">e</b> للسهولة اللفظية مع: <b dir="ltr">du</b> (المخاطب المفرد)، <b dir="ltr">er, es, sie</b> (الغائب المفرد)، <b dir="ltr">ihr</b> (المخاطب الجمع).</p>`) +
+    conjTable(['finden', 'warten', 'öffnen', 'atmen'], ['-e', '-est', '-et', '= Infinitiv', '-et', '= Infinitiv']) +
+    note(`<b>d و t:</b> نطبق القاعدة بنسبة 100٪.<br><b>n و m:</b> لا تنطبق دائماً، فنصرّف تصريفاً عادياً في هذه الحالات:<br>
+      • إذا تضاعف الحرف (-nn, -mm): <span dir="ltr">schwimmen → du schwimmst</span><br>
+      • إذا سبقه حرف <b dir="ltr">l</b> أو <b dir="ltr">r</b>: <span dir="ltr">lernen → du lernst · filmen → du filmst</span><br>
+      • إذا سبقه حرف علة (Vokal): <span dir="ltr">wohnen → du wohnst</span>`, true) +
+    card('2) الـ Stamm ينتهي بـ s, ß, z, x', `<p>لا نضيف حرف <b dir="ltr">s</b> للمخاطب المفرد <b dir="ltr">du</b>: نضيف <b dir="ltr">-t</b> فقط.</p>`) +
+    conjTable(['reisen', 'heißen', 'tanzen', 'mixen'], ['-e', '-t', '-t', '= Infinitiv', '-t', '= Infinitiv']) +
+    card('3) المصدر ينتهي بـ -eln', `<p>نحذف حرف <b dir="ltr">e</b> من الـ Stamm مع المتكلم المفرد <b dir="ltr">ich</b>: <span dir="ltr">ich samm<s>e</s>le → ich <b>sammle</b></span></p>`) +
+    conjTable(['sammeln'], ['-le', '-st', '-t', '= Infinitiv', '-t', '= Infinitiv']) +
+    card('4) أهم ثلاثة أفعال غير نظامية (احفظها عن ظهر قلب: auswendig)', '') +
+    conjTable(['sein', 'haben', 'werden']) +
+    title('✍️ Konjugieren Sie die folgenden Verben', true) +
+    note('اختر فعلاً واكتب تصريفه، ثم اضغط "تحقق". الأفعال من تمرين النوطة صفحة 15.') +
+    `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
+      <label class="g-label" for="gk-verb" style="margin:0;">الفعل:</label>
+      <select class="g-select" id="gk-verb">${DRILL.map(v => `<option value="${v}">${v} (${V[v][0]})</option>`).join('')}</select>
+    </div>
+    <div id="gk-form" style="display:grid;gap:8px;"></div>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+      <button class="g-btn primary" type="button" id="gk-check">✓ تحقق</button>
+      <button class="g-btn" type="button" id="gk-show">👁 اعرض الحل</button>
+      <span id="gk-res" style="align-self:center;font-size:0.85rem;"></span>
+    </div>`;
+
+  // ---------------------------------------------------------------
+  // 6) الحالات + أدوات الملكية
+  // ---------------------------------------------------------------
+  const KH = ['', 'Nominativ (الرفع)', 'Akkusativ (النصب)', 'Dativ (الجر)', 'Genitiv (الإضافة)'];
+  const kRow = (lab, arr) => [lab, ...arr.map(x => x === '-' ? '<span class="g-ar">بدون أداة</span>' : D(x))];
+  const secKasus = () => title('📦 Die vier Kasus: الحالات الأربع') +
+    title('1. أدوات المعرفة (Die bestimmten Artikel)') +
+    table(KH, [
+      kRow('Maskulinum (M) مذكر', ['der Mann', 'den Mann', 'dem Mann', 'des Mannes']),
+      kRow('Neutrum (N) محايد', ['das Kind', 'das Kind', 'dem Kind', 'des Kindes']),
+      kRow('Femininum (F) مؤنث', ['die Frau', 'die Frau', 'der Frau', 'der Frau']),
+      kRow('Plural (Pl) جمع', ['die Kinder', 'die Kinder', 'den Kindern', 'der Kinder'])
+    ], { center: true }) +
+    title('2. أدوات النكرة (Die unbestimmten Artikel)', true) +
+    table(KH, [
+      kRow('Maskulinum (M) مذكر', ['ein Mann', 'einen Mann', 'einem Mann', 'eines Mannes']),
+      kRow('Neutrum (N) محايد', ['ein Kind', 'ein Kind', 'einem Kind', 'eines Kindes']),
+      kRow('Femininum (F) مؤنث', ['eine Frau', 'eine Frau', 'einer Frau', 'einer Frau']),
+      kRow('Plural (Pl) جمع', ['Kinder', 'Kinder', 'Kindern', 'Kinder'])
+    ], { center: true }) +
+    note('لا يوجد أداة نكرة في الجمع: نقول ' + D('Kinder') + ' فقط.') +
+    title('3. أدوات نفي النكرة (Die Verneinung): "جدول العشرة بواحد"', true) +
+    table(KH, [
+      kRow('Maskulinum (M) مذكر', ['kein Mann', 'keinen Mann', 'keinem Mann', 'keines Mannes']),
+      kRow('Neutrum (N) محايد', ['kein Kind', 'kein Kind', 'keinem Kind', 'keines Kindes']),
+      kRow('Femininum (F) مؤنث', ['keine Frau', 'keine Frau', 'keiner Frau', 'keiner Frau']),
+      kRow('Plural (Pl) جمع', ['keine Kinder', 'keine Kinder', 'keinen Kindern', 'keiner Kinder'])
+    ], { center: true }) +
+    note('⭐ <b>ملاحظة هامة جداً:</b> تصريف أدوات الملكية مثل تصريف أدوات نفي النكرة تماماً.', true) +
+    card('أمثلة عن الحالات الأربعة', [
+      ['Nominativ', 'Der Laptop ist alt.', 'اللابتوب قديم.'],
+      ['Akkusativ', 'Ich lese den Text.', 'أنا أقرأ النص.'],
+      ['Dativ', 'Ich gehe mit dem Lehrer.', 'أنا أمشي مع المعلم.'],
+      ['Genitiv', 'Das Auto der Frau ist neu.', 'سيارة السيدة جديدة. (تجاور اسمين)']
+    ].map(([k, s, a]) => `➢ <b dir="ltr">${k}:</b> ${D(s)} ${A(a)}`).join('<br>')) +
+    title('Possessivartikel: أدوات الملكية', true) +
+    note('هذه الأدوات: 1) تدل على الملكية. 2) يأتي بعدها اسم. 3) تصريفها مثل أداة النفي (الجدول الثالث): نستبدل <b dir="ltr">kein-</b> بأداة الملكية ويبقى التصريف كما هو.') +
+    table(['الضمير', 'أداة الملكية', 'المعنى'], [
+      ['ich', 'mein-', 'ـي (لي)'], ['du', 'dein-', 'ـكَ / ـكِ'], ['er', 'sein-', 'ـه'], ['es', 'sein-', 'ـه (للحيادي)'], ['sie', 'ihr-', 'ـها'],
+      ['wir', 'unser-', 'ـنا'], ['ihr', 'euer-', 'ـكم'], ['sie', 'ihr-', 'ـهم'], ['Sie', 'Ihr-', 'ـك / ـكم (احترام)']
+    ].map(([a, b, c]) => [D(a), D(b, b.replace('-', '')), c]), { center: true }) +
+    card('أمثلة', [
+      ['Mein Mann heißt Ahmad.', 'Nominativ', 'زوجي يُدعى أحمد.'],
+      ['Ich liebe meinen Mann.', 'Akkusativ', 'أحب زوجي.'],
+      ['Ich gehe mit meinem Mann.', 'Dativ', 'أنا أذهب مع زوجي.'],
+      ['Das Auto meines Mannes ist neu.', 'Genitiv', 'سيارة زوجي جديدة.']
+    ].map(([s, k, a]) => `• ${D(s)} <span dir="ltr" class="g-ar">(${k})</span> ${A(a)}`).join('<br>') +
+      `<p style="margin-top:10px;">${D('Ich liebe keinen Mann.')} ↔ ${D('Ich liebe meinen Mann.')}<br>${D('Ich liebe keine Frau.')} ↔ ${D('Ich liebe meine Frau.')}</p>`);
+
+  // ---------------------------------------------------------------
+  // 7) الأجناس + تمرين الأرتكل
+  // ---------------------------------------------------------------
+  const sfx = (rows) => table(['#', 'اللاحقة', 'مثال', 'الجمع'], rows.map((r, i) => [i + 1, `<b dir="ltr" class="g-end">${r[0]}</b>`, r[1], r[2] ? D(r[2]) : '']));
+  const ART_EX = [
+    ['Tastatur', 'die', 'لوحة المفاتيح'], ['Winter', 'der', 'الشتاء'], ['Jogging', 'das', 'الهرولة'], ['Kultur', 'die', 'الثقافة'],
+    ['König', 'der', 'الملك'], ['Ofen', 'der', 'الفرن'], ['Märchen', 'das', 'حكاية خرافية'], ['Entlein', 'das', 'بطة صغيرة'],
+    ['Lehrer', 'der', 'المعلم'], ['Frühling', 'der', 'الربيع'], ['Training', 'das', 'التدريب'], ['Lehrerin', 'die', 'المعلمة'],
+    ['Montag', 'der', 'الاثنين'], ['Gemüse', 'das', 'الخضار'], ['Teppich', 'der', 'السجادة'], ['Dezember', 'der', 'كانون الأول'],
+    ['Käfig', 'der', 'القفص'], ['Schlaf', 'der', 'النوم'], ['Idealismus', 'der', 'المثالية'], ['Patient', 'der', 'المريض'],
+    ['Polizist', 'der', 'الشرطي'], ['Ingenieur', 'der', 'المهندس'], ['Seite', 'die', 'الصفحة'], ['Lesen', 'das', 'القراءة'],
+    ['Rot', 'das', 'الأحمر'], ['Kuh', 'die', 'البقرة'], ['Familie', 'die', 'العائلة'], ['Gelb', 'das', 'الأصفر'],
+    ['Stier', 'der', 'الثور'], ['Nation', 'die', 'الأمة'], ['Süden', 'der', 'الجنوب'], ['Plan', 'der', 'الخطة'],
+    ['Diktatur', 'die', 'الديكتاتورية'], ['Bluse', 'die', 'البلوزة'], ['Loyalität', 'die', 'الولاء'], ['Oktober', 'der', 'تشرين الأول'],
+    ['Vater', 'der', 'الأب'], ['Tätigkeit', 'die', 'النشاط'], ['Gehirn', 'das', 'الدماغ'], ['Zwilling', 'der', 'التوأم'],
+    ['Mannschaft', 'die', 'الفريق'], ['Gerät', 'das', 'الجهاز'], ['Polizistin', 'die', 'الشرطية'], ['Parlament', 'das', 'البرلمان'],
+    ['Bildung', 'die', 'التعليم'], ['Mutter', 'die', 'الأم'], ['Erlebnis', 'das', 'التجربة'], ['Farbe', 'die', 'اللون'],
+    ['Stunde', 'die', 'الساعة (مدة)'], ['Liebe', 'die', 'الحب'], ['Sprache', 'die', 'اللغة'], ['Minute', 'die', 'الدقيقة'],
+    ['Kindheit', 'die', 'الطفولة'], ['Tee', 'der', 'الشاي'], ['Sekunde', 'die', 'الثانية'], ['Prüfung', 'die', 'الامتحان'],
+    ['Idee', 'die', 'الفكرة'], ['Einheit', 'die', 'الوحدة'], ['Toleranz', 'die', 'التسامح'], ['Schnee', 'der', 'الثلج'],
+    ['Ergebnis', 'das', 'النتيجة'], ['Harmonie', 'die', 'الانسجام'], ['Biologe', 'der', 'عالم الأحياء'], ['Büro', 'das', 'المكتب'],
+    ['Norden', 'der', 'الشمال'], ['Biologie', 'die', 'علم الأحياء'], ['Auto', 'das', 'السيارة'], ['Schönheit', 'die', 'الجمال'],
+    ['Wissenschaft', 'die', 'العلم'], ['Foto', 'das', 'الصورة'], ['Hilfe', 'die', 'المساعدة'], ['Geheimnis', 'das', 'السر'],
+    ['Juli', 'der', 'تموز'], ['Leistung', 'die', 'الأداء'], ['Motor', 'der', 'المحرك'], ['Mittwoch', 'der', 'الأربعاء'],
+    ['März', 'der', 'آذار'], ['Löwe', 'der', 'الأسد'], ['Laden', 'der', 'المحل'], ['Freitag', 'der', 'الجمعة'],
+    ['Löwin', 'die', 'اللبؤة'], ['Übung', 'die', 'التمرين'], ['Lösung', 'die', 'الحل'], ['Sache', 'die', 'الشيء'],
+    ['Biene', 'die', 'النحلة'], ['Junge', 'der', 'الصبي']
+  ];
+  const secGenus = () => title('⚖️ الأجناس في اللغة الألمانية') +
+    note('الأرتكل يحدد جنس الاسم: ' + '<b class="g-art-der">der</b> = مذكر (Maskulinum) · <b class="g-art-die">die</b> = مؤنث (Femininum) · <b class="g-art-das">das</b> = محايد (Neutrum). هذه اللواحق تساعدك على تخمين الأرتكل بدقة عالية.') +
+    title('1. Die Gabel: الأسماء المؤنثة (die)', true) +
+    sfx([
+      ['-ität', N('die', 'Universität', 'الجامعة'), 'die Universitäten'], ['-ung', N('die', 'Wohnung', 'الشقة'), 'die Wohnungen'],
+      ['-keit', N('die', 'Möglichkeit', 'الإمكانية'), 'die Möglichkeiten'], ['-heit', N('die', 'Freiheit', 'الحرية'), 'die Freiheiten'],
+      ['-schaft', N('die', 'Botschaft', 'السفارة'), 'die Botschaften'], ['-ion', N('die', 'Nation', 'الأمة'), 'die Nationen'],
+      ['-enz', N('die', 'Intelligenz', 'الذكاء'), 'die Intelligenzen'], ['-anz', N('die', 'Distanz', 'المسافة'), 'die Distanzen'],
+      ['-ur', N('die', 'Kultur', 'الثقافة'), 'die Kulturen'], ['-ik', N('die', 'Politik', 'السياسة'), 'die Politiken'],
+      ['-ei', N('die', 'Bäckerei', 'المخبز'), 'die Bäckereien'], ['-ie', N('die', 'Familie', 'العائلة'), 'die Familien'],
+      ['-in', N('die', 'Freundin', 'الصديقة'), 'die Freundinnen']
+    ]) +
+    card('حالات متفرقة (die)',
+      `<p>• معظم الأسماء المؤنثة أو التي تدل على مهنة مؤنثة + الحيوانات المؤنثة: ${N('die', 'Frau', 'السيدة')}، ${N('die', 'Professorin', 'البروفيسورة')}، ${N('die', 'Kuh', 'البقرة')}، ${N('die', 'Gans', 'الوزة')}</p>
+       <p>• <b>90٪</b> من الكلمات التي تنتهي بـ <b dir="ltr">-e</b> تكون <b class="g-art-die">die</b>، وجمعها بإضافة <b dir="ltr">-n</b>: ${N('die', 'Seite', 'الصفحة')} → ${D('die Seiten')}، ${N('die', 'Schule', 'المدرسة')} → ${D('die Schulen')}</p>
+       <p>• ⭐ <b>مهم جداً:</b> أشهر الكلمات من الـ 10٪ المتبقية:<br>
+       ${[['der', 'Name', 'الاسم'], ['der', 'Tee', 'الشاي'], ['der', 'Kaffee', 'القهوة'], ['der', 'Gedanke', 'الفكرة'], ['der', 'Hase', 'الأرنب'], ['der', 'Buchstabe', 'الحرف'], ['der', 'Affe', 'القرد'], ['der', 'Löwe', 'الأسد'], ['der', 'Käse', 'الجبنة'], ['der', 'See', 'البحيرة'], ['der', 'Kunde', 'الزبون'], ['der', 'Kollege', 'زميل العمل'], ['der', 'Biologe', 'عالم الأحياء'], ['der', 'Drache', 'التنين'], ['der', 'Glaube', 'الاعتقاد، العقيدة'], ['der', 'Junge', 'الصبي'], ['das', 'Junge', 'صغير الحيوان'], ['das', 'Auge', 'العين'], ['das', 'Ende', 'النهاية'], ['das', 'Gemüse', 'الخضار']].map(x => N(...x)).join('، ')}</p>`) +
+    title('2. Das Messer: الأسماء المحايدة (das)', true) +
+    sfx([
+      ['-chen', N('das', 'Mädchen', 'الفتاة'), 'die Mädchen'], ['-lein', N('das', 'Entlein', 'بطة صغيرة'), 'die Entlein'],
+      ['-ment', N('das', 'Parlament', 'البرلمان'), 'die Parlamente'], ['-um', N('das', 'Museum', 'المتحف'), 'die Museen'],
+      ['-o', N('das', 'Auto', 'السيارة'), 'die Autos'], ['-nis', N('das', 'Ergebnis', 'النتيجة'), 'die Ergebnisse']
+    ]) +
+    note('الجمع مع <b dir="ltr">-chen</b> و <b dir="ltr">-lein</b>: "نسخ لصق" (لا يتغير).') +
+    card('حالات متفرقة (das)',
+      `<p>• <b>90٪</b> من الكلمات التي تبدأ بـ <b dir="ltr">Ge-</b> تكون <b class="g-art-das">das</b>، وجمعها بإضافة <b dir="ltr">-e</b>: ${N('das', 'Gesetz', 'قانون')}، ${N('das', 'Gefühl', 'شعور')}، ${N('das', 'Gehirn', 'دماغ')}، ${N('das', 'Getränk', 'شراب')}، ${N('das', 'Gemüse', 'الخضار')}، ${N('das', 'Geschenk', 'هدية')}<br>ما عدا: ${N('der', 'Geschmack', 'طعم')}، ${N('die', 'Geduld', 'الصبر')}، ${N('die', 'Geburt', 'الولادة')}</p>
+       <p>• المصدر المشتق من الفعل يكون <b class="g-art-das">das</b>: <span dir="ltr">lesen → </span>${N('das', 'Lesen', 'القراءة')}، <span dir="ltr">schreiben → </span>${N('das', 'Schreiben', 'الكتابة')}</p>
+       <p>• الاسم المأخوذ من الإنجليزية المنتهي بـ <b dir="ltr">-ing</b>: <span dir="ltr">jogging → </span>${N('das', 'Jogging', 'الهرولة')}، <span dir="ltr">training → </span>${N('das', 'Training', 'التدريب')}</p>
+       <p>• الألوان: ${N('das', 'Rot', 'الأحمر')}، ${N('das', 'Weiß', 'الأبيض')}</p>
+       <p>• الأحرف: ${D('das A')}، ${D('das B')}، ${D('das C')} …</p>`) +
+    title('3. Der Löffel: الأسماء المذكرة (der)', true) +
+    sfx([
+      ['-ant', N('der', 'Musikant', 'الموسيقي') + '، ' + N('der', 'Elefant', 'الفيل') + `<br>${A('ما عدا:')} ${N('das', 'Restaurant')}`, 'die Musikanten · die Elefanten · die Restaurants'],
+      ['-ent', N('der', 'Patient', 'المريض'), 'die Patienten'],
+      ['-ling', N('der', 'Schmetterling', 'الفراشة') + '، ' + N('der', 'Zwilling', 'التوأم') + '، ' + N('der', 'Liebling', 'الحبيب'), 'die Schmetterlinge · die Zwillinge · die Lieblinge'],
+      ['-ismus', N('der', 'Tourismus', 'السياحة') + '، ' + N('der', 'Idealismus', 'المثالية') + '، ' + N('der', 'Terrorismus', 'الإرهاب'), ''],
+      ['-us', N('der', 'Globus', 'الكرة الأرضية') + '، ' + N('der', 'Zirkus', 'السيرك'), 'die Globusse · die Zirkusse'],
+      ['-ist', N('der', 'Journalist', 'الصحفي') + '، ' + N('der', 'Polizist', 'الشرطي'), 'die Journalisten · die Polizisten'],
+      ['-or', N('der', 'Motor', 'المحرك'), 'die Motoren'],
+      ['-ig', N('der', 'König', 'الملك') + '، ' + N('der', 'Honig', 'العسل') + '، ' + N('der', 'Käfig', 'القفص') + '، ' + N('der', 'Essig', 'الخل') + '، ' + N('der', 'Teig', 'العجين') + '، ' + N('der', 'Zweig', 'الغصن'), 'die Könige · die Honige · die Käfige · die Essige · die Teige · die Zweige'],
+      ['-ich', N('der', 'Teppich', 'السجادة'), 'die Teppiche'],
+      ['-eur', N('der', 'Ingenieur', 'المهندس'), 'die Ingenieure']
+    ]) +
+    note('<b dir="ltr">-ismus</b>: لا يوجد جمع (Kein Plural).') +
+    card('حالات متفرقة (der)',
+      `<p>• الجهات الأربعة: ${['Norden', 'Süden', 'Osten', 'Westen'].map(w => N('der', w)).join('، ')}</p>
+       <p>• معظم الأسماء المتعلقة بالطقس: ${[['Regen', 'المطر'], ['Schnee', 'الثلج'], ['Blitz', 'البرق'], ['Nebel', 'الضباب'], ['Sturm', 'العاصفة'], ['Donner', 'الرعد']].map(([w, a]) => N('der', w, a)).join('، ')}</p>
+       <p>• الفصول: ${['Sommer', 'Herbst', 'Winter', 'Frühling'].map(w => N('der', w)).join('، ')}</p>
+       <p>• الشهور: ${['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'].map(w => N('der', w)).join('، ')}</p>
+       <p>• الأيام: ${['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'].map(w => N('der', w)).join('، ')}</p>
+       <p>• معظم الأسماء المنتهية بـ <b dir="ltr">-en</b>: ${N('der', 'Garten', 'حديقة')} → ${D('die Gärten')}، ${N('der', 'Hafen', 'ميناء')} → ${D('die Häfen')}، ${N('der', 'Ofen', 'فرن')} → ${D('die Öfen')}، ${N('der', 'Wagen', 'سيارة')} → ${D('die Wagen')}</p>
+       <p>• الأشخاص المذكرون ومهنهم: ${['Vater', 'Mann', 'Lehrer', 'Arzt', 'Schüler'].map(w => N('der', w)).join('، ')}</p>
+       <p>• الحيوانات المذكرة: ${N('der', 'Löwe')}، ${N('der', 'Stier')}</p>
+       <p>• الأسماء المشتقة من الأفعال بحذف <b dir="ltr">-en</b>: <span dir="ltr">schlafen (ينام) → </span>${N('der', 'Schlaf', 'النوم')}، <span dir="ltr">sitzen (يجلس) → </span>${N('der', 'Sitz', 'المقعد')}، <span dir="ltr">schützen (يحمي) → </span>${N('der', 'Schutz', 'الحماية')}، <span dir="ltr">planen (يخطط) → </span>${N('der', 'Plan', 'الخطة')}</p>`) +
+    `<div class="g-card">${[['Ohne Fleiß kein Preis!', 'No pain, no gain!'], ['Aller Anfang ist schwer.', 'كل بداية صعبة.'], ['Übung macht den Meister.', 'التمرين يجعلك أستاذاً.'], ['Wer rastet, der rostet.', 'الذي يرتاح يصدأ.'], ['Jeder Topf findet seinen Deckel.', 'لكل قدر غطاؤه.']].map(([d, a]) => `<div class="g-quote">${D(d)}${A(a)}</div>`).join('')}</div>` +
+    title('✍️ Übung: ضع الأرتكل المناسب (der / die / das)', true) +
+    note('أعد قراءة القواعد السابقة ثم اختر الأرتكل. التصحيح فوري. (تمرين النوطة صفحة 31)') +
+    `<div class="g-score"><span>الصحيح: <b id="ga-score">0</b> / <span id="ga-done">0</span> من ${ART_EX.length}</span><button class="g-btn" type="button" data-reset="art">↺ إعادة وخلط</button></div><div id="ga-list"></div>`;
+
+  // ---------------------------------------------------------------
+  // 8) جمع الأسماء المنتهية بـ -el
+  // ---------------------------------------------------------------
+  const EL_M = [['Deckel', 'غطاء'], ['Wickel', 'كمّادة (compress)'], ['Löffel', 'ملعقة'], ['Stiefel', 'جزمة'], ['Pinsel', 'فرشاة'], ['Kessel', 'غلاية'], ['Sessel', 'كنبة بذراعين'], ['Schlüssel', 'مفتاح'], ['Tunnel', 'نفق'], ['Zettel', 'قصاصة ورق'], ['Hebel', 'رافعة'], ['Artikel', 'مقالة، أداة تعريف'], ['Beutel', 'كيس'], ['Titel', 'عنوان، لقب'], ['Gürtel', 'حزام'], ['Winkel', 'زاوية'], ['Ärmel', 'كمّ القميص'], ['Spiegel', 'مرآة، مستوى'], ['Blutzuckerspiegel', 'مستوى سكر الدم'], ['Engel', 'ملاك'], ['Ziegel', 'قرميد'], ['Hügel', 'تل'], ['Zügel', 'رسن، عنان'], ['Kegel', 'مخروط'], ['Würfel', 'مكعب، نرد'], ['Gipfel', 'قمة'], ['Teufel', 'شيطان'], ['Himmel', 'السماء، الجنة'], ['Bügel', 'علّاقة ملابس'], ['Diesel', 'ديزل'], ['Dübel', 'إسفين (براغي جدار)'], ['Enkel', 'حفيد'], ['Zweifel', 'شك'], ['Schemel', 'كرسي ستوول'], ['Wechsel', 'تغيير'], ['Buckel', 'حدبة'], ['Bummel', 'جولة'], ['Dschungel', 'دغل، أدغال'], ['Spitzel', 'جاسوس'], ['Nebel', 'ضباب'], ['Esel', 'حمار'], ['Igel', 'قنفذ'], ['Blutegel', 'علقة'], ['Flügel', 'جناح'], ['Erpel', 'ذكر البط'], ['Büffel', 'جاموس'], ['Knorpel', 'غضروف'], ['Schädel', 'جمجمة'], ['Knöchel', 'كاحل'], ['Nabel', 'سُرّة'], ['Wirbel', 'فقرة، ضجة، دوّامة']];
+  const EL_N = [['Siegel', 'ختم'], ['Segel', 'شراع'], ['Ferkel', 'صغير الخنزير'], ['Bündel', 'حزمة'], ['Kabel', 'كبل'], ['Gerinnsel', 'جلطة دموية'], ['Schnitzel', 'قطعة لحم'], ['Mittel', 'وسيلة']];
+  const EL_F = [['Gabel', 'شوكة'], ['Eichel', 'بلوطة'], ['Schüssel', 'زبدية'], ['Dattel', 'تمرة'], ['Zwiebel', 'بصلة'], ['Mandel', 'لوزة'], ['Nudel', 'معكرونة'], ['Kartoffel', 'بطاطا'], ['Wurzel', 'جذر'], ['Kugel', 'كرة، رصاصة'], ['Nadel', 'إبرة'], ['Hantel', 'دمبل'], ['Ampel', 'إشارة ضوئية'], ['Kapsel', 'كبسولة'], ['Insel', 'جزيرة'], ['Tafel', 'لوح'], ['Bibel', 'الإنجيل'], ['Regel', 'قاعدة'], ['Klingel', 'جرس'], ['Gurgel', 'حلق'], ['Vokabel', 'مفردة'], ['Schaukel', 'أرجوحة'], ['Schaufel', 'مجرفة'], ['Sichel', 'منجل'], ['Fackel', 'مشعل'], ['Geisel', 'رهينة'], ['Achsel', 'إبط'], ['Geißel', 'سوط'], ['Kuppel', 'قبة'], ['Fistel', 'ناسور'], ['Runzel', 'تجعيدة'], ['Spindel', 'مغزل'], ['Trommel', 'طبل'], ['Windel', 'حفاضة']];
+  const elGrid = (art, list, pl) => `<div class="g-grid">${list.map(([w, a]) => `<div class="g-item"><span>${N(art, w)}<br><span dir="ltr" style="font-size:0.78rem;color:var(--text2);">Pl: die ${w}${pl}</span></span>${A(a)}</div>`).join('')}</div>`;
+  const secPlural = () => title('🔗 جمع الأسماء المنتهية بـ -el') +
+    table(['الجنس', 'قاعدة الجمع', 'مثال'], [
+      ['<b class="g-art-der">M</b> مذكر · <b class="g-art-das">N</b> محايد', '"نسخ لصق" (لا يتغير)', `${D('der Löffel')} → ${D('die Löffel')}`],
+      ['<b class="g-art-die">F</b> مؤنث', '"نسخ لصق" + <b dir="ltr">n</b>', `${D('die Gabel')} → ${D('die Gabeln')}`]
+    ]) +
+    title(`Maskulinum (${EL_M.length})`, true) + elGrid('der', EL_M, '') +
+    title(`Neutrum (${EL_N.length})`, true) + elGrid('das', EL_N, '') +
+    title(`Femininum (${EL_F.length})`, true) + elGrid('die', EL_F, 'n') +
+    title('حالات خاصة', true) +
+    table(['الكلمة', 'الجمع', 'المعنى'], [
+      [N('das', 'Kamel'), D('die Kamele') + ' <span class="g-ar">(+e)</span>', 'جمل'],
+      [N('der', 'Stachel'), D('die Stacheln') + ' <span class="g-ar">(+n)</span>', 'شوكة (نبات أو حيوان)'],
+      [N('der', 'Muskel'), D('die Muskeln') + ' <span class="g-ar">(+n)</span>', 'عضلة'],
+      [N('der', 'Archipel'), D('die Archipele') + ' <span class="g-ar">(+e)</span>', 'أرخبيل'],
+      [N('der', 'Mantel'), D('die Mäntel'), 'معطف'],
+      [N('der', 'Apfel'), D('die Äpfel'), 'تفاحة'],
+      [N('der', 'Vogel'), D('die Vögel'), 'عصفور، طير'],
+      [N('der', 'Wandel'), '<span class="g-ar">kein Plural</span>', 'تحوّل'],
+      [N('der', 'Handel'), '<span class="g-ar">kein Plural</span>', 'تجارة'],
+      [N('der', 'Speichel'), '<span class="g-ar">kein Plural</span>', 'لعاب']
+    ]);
+
+  // ---------------------------------------------------------------
+  // 9) القاموس
+  // ---------------------------------------------------------------
+  const DICT_EX = [
+    ['Wand', 'die', 'Wände', 'حائط'], ['Baum', 'der', 'Bäume', 'شجرة'], ['Fluss', 'der', 'Flüsse', 'نهر'], ['Kamera', 'die', 'Kameras', 'كاميرا'],
+    ['Stadt', 'die', 'Städte', 'مدينة'], ['Kugel', 'die', 'Kugeln', 'كرة، رصاصة'], ['Welt', 'die', 'Welten', 'عالَم'], ['Tür', 'die', 'Türen', 'باب'],
+    ['Schrank', 'der', 'Schränke', 'خزانة'], ['Ball', 'der', 'Bälle', 'كرة'], ['Arbeit', 'die', 'Arbeiten', 'عمل'], ['Urlaub', 'der', 'Urlaube', 'إجازة'],
+    ['Ausweis', 'der', 'Ausweise', 'بطاقة هوية'], ['Netz', 'das', 'Netze', 'شبكة'], ['Zelle', 'die', 'Zellen', 'خلية'], ['Licht', 'das', 'Lichter', 'ضوء'],
+    ['Tuch', 'das', 'Tücher', 'قطعة قماش'], ['Körper', 'der', 'Körper', 'جسم'], ['Knopf', 'der', 'Knöpfe', 'زر'], ['Dach', 'das', 'Dächer', 'سقف'],
+    ['Bruder', 'der', 'Brüder', 'أخ'], ['Mutter', 'die', 'Mütter', 'أم'], ['Vater', 'der', 'Väter', 'أب'], ['Beruf', 'der', 'Berufe', 'مهنة'],
+    ['Sofa', 'das', 'Sofas', 'كنبة'], ['Buchstabe', 'der', 'Buchstaben', 'حرف'], ['Handy', 'das', 'Handys', 'موبايل'], ['Wort', 'das', 'Wörter', 'كلمة'],
+    ['Schlüssel', 'der', 'Schlüssel', 'مفتاح'], ['Uhr', 'die', 'Uhren', 'ساعة'], ['Mensch', 'der', 'Menschen', 'إنسان'], ['Bär', 'der', 'Bären', 'دب'],
+    ['Ring', 'der', 'Ringe', 'خاتم'], ['Niveau', 'das', 'Niveaus', 'مستوى'], ['Lineal', 'das', 'Lineale', 'مسطرة'], ['Maus', 'die', 'Mäuse', 'فأر'],
+    ['Rat', 'der', 'Ratschläge', 'نصيحة'], ['Bildung', 'die', '(kein Plural)', 'التعليم'], ['Künstlerin', 'die', 'Künstlerinnen', 'فنانة'], ['Künstler', 'der', 'Künstler', 'فنان'],
+    ['König', 'der', 'Könige', 'ملك'], ['Quadrat', 'das', 'Quadrate', 'مربع'], ['Kreis', 'der', 'Kreise', 'دائرة'], ['Ei', 'das', 'Eier', 'بيضة'],
+    ['Farbe', 'die', 'Farben', 'لون'], ['Straße', 'die', 'Straßen', 'شارع'], ['Auto', 'das', 'Autos', 'سيارة'], ['Tabelle', 'die', 'Tabellen', 'جدول'],
+    ['Tasche', 'die', 'Taschen', 'حقيبة'], ['Kuh', 'die', 'Kühe', 'بقرة'], ['Pferd', 'das', 'Pferde', 'حصان'], ['Frosch', 'der', 'Frösche', 'ضفدع'],
+    ['Hals', 'der', 'Hälse', 'رقبة'], ['Mond', 'der', 'Monde', 'قمر'], ['Mund', 'der', 'Münder', 'فم'], ['Kleid', 'das', 'Kleider', 'فستان'],
+    ['Vogel', 'der', 'Vögel', 'طائر']
+  ];
+  const secWB = () => title('📕 Das Wörterbuch: كيف تقرأ القاموس') +
+    card('',
+      `<p>استخدام القاموس ضروري لأي متعلم جديد. يعطيك القاموس الألماني معلومات عن معنى الكلمة واستخدامها، وتصريفها إن كانت فعلاً، وجنسها إن كانت اسماً، بالإضافة إلى طريقة الجمع.</p>
+       <p>اتفق مؤلفو القواميس الألمانية على عرض الاسم بهذا الترتيب:<br><b>أولاً:</b> أداة التعريف · <b>ثانياً:</b> حالة الإضافة (Genitiv) · <b>ثالثاً:</b> صيغة الجمع</p>`) +
+    table(['المدخل في القاموس', 'الأرتكل', 'الإضافة', 'الجمع'], [
+      [`<b dir="ltr">Zahn der; -(e)s, Zäh·ne</b>`, N('der', 'Zahn'), D('des Zahns') + ' / ' + D('des Zahnes'), D('die Zähne')],
+      [`<b dir="ltr">Au·to das; -s, -s</b>`, N('das', 'Auto'), D('des Autos'), D('die Autos')],
+      [`<b dir="ltr">Studentin die; -, -nen</b>`, N('die', 'Studentin'), D('der Studentin') + ' <span class="g-ar">(لا تتغير)</span>', D('die Studentinnen')]
+    ]) +
+    note(`مثال عن حالة الإضافة: ${D('das Fenster des Autos')} ${A('(نافذة السيارة)')} · ${D('das Buch der Studentin')} ${A('(كتاب الطالبة)')}<br><b>ملاحظة للمستوى الثاني:</b> فقط الأسماء المذكرة والمحايدة نضيف لها أحرفاً في حالة الإضافة. الأسماء المؤنثة والجمع لا نضيف لها شيئاً، ويكتبها القاموس على شكل (-).`) +
+    title('✍️ Artikel + Plural: استخرج الأرتكل والجمع والترجمة', true) +
+    note('فكّر بالجواب أولاً (أو ابحث في القاموس)، ثم اضغط على السطر ليظهر الحل. (تمرين النوطة صفحة 34)') +
+    `<div style="display:flex;gap:8px;margin-bottom:10px;"><button class="g-btn" type="button" id="gw-all">👁 اعرض كل الحلول</button><button class="g-btn" type="button" id="gw-hide">🙈 أخفِ الحلول</button></div>` +
+    `<div class="g-wrap"><table class="g-table" id="gw-table"><thead><tr><th>الكلمة</th><th>الأرتكل</th><th>الجمع</th><th>الترجمة</th></tr></thead><tbody>${DICT_EX.map(([w, a, p, ar]) => `<tr data-rev="0" style="cursor:pointer;"><td>${D(w)}</td><td class="sol"><span><b class="${artCls(a)}">${a}</b></span></td><td class="sol"><span>${p.startsWith('(') ? `<span class="g-ar">${p}</span>` : D('die ' + p)}</span></td><td class="sol"><span>${ar}</span></td></tr>`).join('')}</tbody></table></div>`;
+
+  // ---------------------------------------------------------------
+  // 10) تصريف الصفات
+  // ---------------------------------------------------------------
+  const ADJ_HEAD = ['', 'M', 'N', 'F', 'Plural'];
+  const adjT = rows => table(ADJ_HEAD, rows.map(([c, ...e]) => [`<b dir="ltr">${c}</b>`, ...e.map(x => `<span class="g-end" dir="ltr">${x}</span>`)]), { center: true });
+  const sent = list => card('', list.map(s => '• ' + D(s)).join('<br>'));
+  const secAdj = () => title('🎨 Adjektivdeklination: تصريف الصفات') +
+    title('1. Nach den bestimmten Artikeln: بعد أدوات التعريف (schwache Deklination)', true) +
+    note('بعد: ' + D('der, das, die') + ' … القاعدة: <b dir="ltr">-e</b> في الـ 5 خانات الأولى (Nominativ المفرد + Akkusativ للمؤنث والمحايد)، والباقي كله <b dir="ltr">-en</b>.') +
+    adjT([['Nom.', '-e', '-e', '-e', '-en'], ['Akk.', '-en', '-e', '-e', '-en'], ['Dat.', '-en', '-en', '-en', '-en'], ['Gen.', '-en', '-en', '-en', '-en']]) +
+    sent(['Das neue Auto gehört dem reichen Mann.', 'Der alte Mann sitzt auf dem alten Stuhl.', 'Der fleißige Junge macht seine Hausaufgaben.', 'Das große Haus steht neben dem kleinen See.', 'Das schöne Mädchen liest gerne den neuen Roman.', 'Die süßen Kinder füttern die kleinen Katzen.']) +
+    note('تلحق الأدوات التالية بهذا الجدول: ' + ['diese', 'jene (ذاك)', 'jede / alle', 'manche', 'welche', 'solche'].map(x => `<b dir="ltr">${x}</b>`).join(' · ')) +
+    title('2. Nach den unbestimmten Artikeln: بعد أدوات التنكير (gemischte Deklination)', true) +
+    note('Unbestimmte Artikel: ' + D('ein, eine, einen, einem, einer, eines') + ' + ' + D('kein') + ' + أدوات الملكية (' + D('mein, dein, sein') + ' …)') +
+    adjT([['Nom.', '-er', '-es', '-e', '-en'], ['Akk.', '-en', '-es', '-e', '-en'], ['Dat.', '-en', '-en', '-en', '-en'], ['Gen.', '-en', '-en', '-en', '-en']]) +
+    sent(['Er ist ein sehr netter Mensch.', 'Das ist eine leichte Aufgabe.', 'Auf dem Spielplatz spielen meine kleinen Kinder.', 'Kannst du bitte einen kleinen Moment warten?', 'Ich habe gestern eine schwere Deutschprüfung gemacht.', 'Darf ich auch ein kleines Stück Kuchen haben?', 'Er ruft in einer halben Stunde noch einmal an.', 'Mach das nicht! Das ist ein großer Fehler.', 'Wir haben ein kleines Haus am Strand gemietet.', 'Ich habe ein sehr interessantes Buch gelesen.', 'Sie hat mir einen langen Brief geschrieben.', 'Ich brauche seinen neuen Laptop.']) +
+    title('3. Nach Nullartikeln: بدون أداة (starke Deklination)', true) +
+    note('الصفة تأخذ نهاية أداة التعريف نفسها (der → -er، das → -es …) ما عدا Genitiv المذكر والمحايد: <b dir="ltr">-en</b>.') +
+    adjT([['Nom.', '-er', '-es', '-e', '-e'], ['Akk.', '-en', '-es', '-e', '-e'], ['Dat.', '-em', '-em', '-er', '-en'], ['Gen.', '-en', '-en', '-er', '-er']]) +
+    card('', `${D('roter Stein')} · ${D('helles Licht')} · ${D('klare Luft')}<p style="margin-top:6px;">تلحق بهذا الجدول: الأعداد من اثنين فما فوق: ${D('mit drei kleinen Kindern')}</p>`) +
+    card('Besondere Adjektive: صفات خاصة',
+      `<p>• ${D('Einige Adjektive bekommen keine Endung')}: ${D('rosa, prima, lila, extra, super, klasse')} ${A('(بعض الصفات لا تأخذ أي نهاية)')}</p>
+       <p>• ${D('hoch verliert ein c')}: الصفة <b dir="ltr">hoch</b> تفقد حرف <b dir="ltr">c</b> عند التصريف: ${D('Ich bin auf einem hohen Berg.')}</p>`);
+
+  // ---------------------------------------------------------------
+  // 11) مفردات وتعابير
+  // ---------------------------------------------------------------
+  const NUMS = [[0, 'null'], [1, 'eins'], [2, 'zwei'], [3, 'drei'], [4, 'vier'], [5, 'fünf'], [6, 'sechs'], [7, 'sieben'], [8, 'acht'], [9, 'neun'], [10, 'zehn'], [11, 'elf'], [12, 'zwölf'], [13, 'dreizehn'], [14, 'vierzehn'], [15, 'fünfzehn'], [16, 'sechzehn'], [17, 'siebzehn'], [18, 'achtzehn'], [19, 'neunzehn'], [20, 'zwanzig'], [21, 'einundzwanzig'], [30, 'dreißig'], [40, 'vierzig'], [50, 'fünfzig'], [60, 'sechzig'], [70, 'siebzig'], [80, 'achtzig']];
+  const secWS = () => title('🗂 عبارات ومفردات أساسية') +
+    title('Zahlen (الأعداد)', true) + `<div class="g-grid">${NUMS.map(([n, w]) => `<div class="g-item"><b style="color:var(--accent);">${n}</b>${D(w)}</div>`).join('')}</div>` +
+    title('Wichtige Ausdrücke (تعابير مهمة)', true) + pairs([
+      ['Ja', 'نعم'], ['Nein', 'لا'], ['Bitte', 'لو سمحت'], ['Danke', 'شكراً'], ['Vielen Dank', 'شكراً جزيلاً'], ['Dankeschön', 'شكراً جزيلاً'],
+      ['Gute Fahrt!', 'رحلة سعيدة!'], ['Gute Besserung!', 'بالشفاء العاجل!'], ['Gern geschehen', 'تكرم عيونك'], ['Nichts zu danken', 'لا داعي للشكر'],
+      ['Keine Ursache', 'تكرم عيونك'], ['Kein Problem', 'ما في مشكلة'], ['Keine Lust', 'ما عندي رغبة'], ['Keine Ahnung', 'ما عندي فكرة'],
+      ['Entschuldigung', 'عفواً'], ['Wirklich!', 'حقاً!'], ['Natürlich!', 'طبعاً!'], ['Gesundheit!', 'صحة! (بعد العطاس)'],
+      ['Klasse!', 'رائع!'], ['Prima!', 'رائع!'], ['Toll!', 'رائع!'], ['Super!', 'رائع!'], ['Nett!', 'لطيف!'], ['Süß!', 'حلو!'],
+      ['Pass auf!', 'انتبه!'], ['Achtung!', 'انتباه!'], ['Hilfe!', 'النجدة!'], ['Dieb!', 'حرامي!'], ['Schade!', 'للأسف!'], ['Hurra!', 'ياي! وأخيراً!'],
+      ['In Ordnung', 'كلّو تمام'], ['Alles klar?', 'واضح؟'], ['Es tut mir leid', 'أنا آسف'], ['Quatsch!', 'هُراء!'], ['Verdammt!', 'اللعنة!'], ['Mist!', 'اللعنة!'], ['Scheiße!', 'شتيمة قوية (تجنّبها!)']
+    ]) +
+    title('Die Deutschen und Kosenamen (ألفاظ التحبب)', true) + pairs([['Schatz', 'حبيب القلب'], ['Maus', 'فأرة'], ['Hase', 'أرنوب'], ['Bärchen', 'دبدوب'], ['Engel', 'ملاك'], ['Süße', 'حلوة'], ['Süßer', 'حلو']]) +
+    title('Tage der Woche (أيام الأسبوع)', true) + pairs([['Samstag', 'السبت'], ['Sonntag', 'الأحد'], ['Montag', 'الاثنين'], ['Dienstag', 'الثلاثاء'], ['Mittwoch', 'الأربعاء'], ['Donnerstag', 'الخميس'], ['Freitag', 'الجمعة']]) +
+    title('Monate (الشهور)', true) + pairs([['Januar', 'كانون الثاني (1)'], ['Februar', 'شباط (2)'], ['März', 'آذار (3)'], ['April', 'نيسان (4)'], ['Mai', 'أيار (5)'], ['Juni', 'حزيران (6)'], ['Juli', 'تموز (7)'], ['August', 'آب (8)'], ['September', 'أيلول (9)'], ['Oktober', 'تشرين الأول (10)'], ['November', 'تشرين الثاني (11)'], ['Dezember', 'كانون الأول (12)']]) +
+    title('Jahreszeiten (الفصول)', true) + pairs([['der Sommer', 'الصيف'], ['der Herbst', 'الخريف'], ['der Winter', 'الشتاء'], ['der Frühling', 'الربيع']]) +
+    title('Familie (العائلة)', true) + pairs([['Vater', 'الأب'], ['Mutter', 'الأم'], ['Bruder', 'الأخ'], ['Schwester', 'الأخت'], ['Großvater', 'الجد'], ['Großmutter', 'الجدة'], ['Tante', 'عمة، خالة'], ['Onkel', 'عم، خال'], ['Sohn', 'ابن'], ['Tochter', 'ابنة'], ['Frau', 'زوجة'], ['Mann', 'زوج'], ['Schatz', 'حبيبي'], ['Hochzeit', 'العرس']]) +
+    title('Farben (الألوان)', true) + pairs([['das Weiß', 'الأبيض'], ['das Schwarz', 'الأسود'], ['das Rot', 'الأحمر'], ['das Blau', 'الأزرق'], ['das Gelb', 'الأصفر'], ['das Braun', 'البني'], ['das Grau', 'الرمادي'], ['das Grün', 'الأخضر']]) +
+    title('Tierkreiszeichen (الأبراج)', true) + pairs([['Widder', 'الحمل'], ['Stier', 'الثور'], ['Zwillinge', 'الجوزاء'], ['Krebs', 'السرطان'], ['Löwe', 'الأسد'], ['Jungfrau', 'العذراء'], ['Waage', 'الميزان'], ['Skorpion', 'العقرب'], ['Schütze', 'القوس'], ['Steinbock', 'الجدي'], ['Wassermann', 'الدلو'], ['Fische', 'الحوت']]) +
+    title('Wörter (كلمات متنوعة)', true) + pairs([['Gesundheit', 'صحة'], ['Bildung', 'التعليم'], ['Schule', 'مدرسة'], ['Schüler', 'طالب مدرسة'], ['Schülerin', 'طالبة مدرسة'], ['Wasser', 'ماء'], ['Sonne', 'شمس'], ['Stern', 'نجم'], ['Stein', 'حجر'], ['Vogel', 'طائر'], ['Tier', 'حيوان'], ['Pflanze', 'نبات'], ['Gerät', 'جهاز']]) +
+    title('Gegenteile (عكوس)', true) + table(['', 'العكس'], [
+      ['Herr (سيد)', 'Frau (سيدة)'], ['Mann (رجل)', 'Frau (امرأة)'], ['Mann (زوج)', 'Frau (زوجة)'], ['Junge (فتى)', 'Mädchen (فتاة)'],
+      ['geben (يعطي)', 'nehmen (يأخذ)'], ['kaufen (يشتري)', 'verkaufen (يبيع)'], ['leben (يعيش)', 'sterben (يموت)'], ['lachen (يضحك)', 'weinen (يبكي)'],
+      ['sitzen (يجلس)', 'stehen (يقف)'], ['lieben (يحب)', 'hassen (يكره)'], ['finden (يجد)', 'verlieren (يفقد)'], ['gewinnen (يفوز)', 'verlieren (يخسر)'],
+      ['fragen (يسأل)', 'antworten (يجيب)'], ['öffnen (يفتح)', 'schließen (يغلق)'], ['erlauben (يسمح)', 'verbieten (يمنع)'], ['Morgen (صباح)', 'Abend (مساء)'],
+      ['Problem (مشكلة)', 'Lösung (حل)'], ['gleich (متشابه)', 'verschieden (مختلف)'], ['einfach (بسيط)', 'kompliziert (معقد)'], ['schwarz (أسود)', 'weiß (أبيض)'],
+      ['doof (غبي)', 'intelligent (ذكي)'], ['rechts (يميناً)', 'links (يساراً)'], ['ruhig (هادئ)', 'nervös (عصبي)'], ['möglich (ممكن)', 'unmöglich (مستحيل)'],
+      ['satt (شبعان)', 'hungrig (جائع)'], ['faul (كسلان)', 'fleißig (مجتهد)'], ['billig (رخيص)', 'teuer (غالٍ)'], ['stark (قوي)', 'schwach (ضعيف)'],
+      ['nah (قريب)', 'fern (بعيد)'], ['klar (واضح)', 'unklar (غير واضح)'], ['voll (ممتلئ)', 'leer (فارغ)'], ['schmal (ضيق)', 'breit (عريض)'],
+      ['reich (غني)', 'arm (فقير)'], ['sauber (نظيف)', 'schmutzig (متسخ)'], ['hoch (عالٍ)', 'tief (عميق)'], ['laut (مرتفع)', 'leise (منخفض)'],
+      ['leicht (سهل)', 'schwer (صعب)'], ['leicht (خفيف)', 'schwer (ثقيل)'], ['langsam (بطيء)', 'schnell (سريع)'], ['langweilig (ممل)', 'interessant (ممتع)'],
+      ['lang (طويل)', 'kurz (قصير)'], ['klein (صغير)', 'groß (كبير)'], ['klein (قصير القامة)', 'groß (طويل القامة)'], ['dick (سمين)', 'dünn (نحيف)'], ['neu (جديد)', 'alt (قديم)'],
+      ['jung (صغير السن)', 'alt (كبير السن)'], ['warm (دافئ)', 'kühl (بارد قليلاً)'], ['heiß (حار)', 'kalt (بارد)'], ['weich (طري)', 'hart (قاسٍ)'],
+      ['nass (مبلل)', 'trocken (جاف)'], ['krank (مريض)', 'gesund (معافى)'], ['früh (باكر)', 'spät (متأخر)'], ['richtig (صحيح)', 'falsch (خاطئ)'],
+      ['ganz (سليم)', 'kaputt (معطل)'], ['hell (فاتح)', 'dunkel (غامق)'], ['bekannt (معروف)', 'unbekannt (مجهول)'], ['gut (جيد)', 'schlecht (سيئ)'],
+      ['gut (طيب)', 'böse (شرير)'], ['wenig (قليل)', 'viel (كثير)'], ['glücklich (سعيد)', 'traurig (حزين)'], ['lustig (مرح)', 'ernst (جدّي)'],
+      ['zufrieden (راضٍ)', 'unzufrieden (غير راضٍ)']
+    ].map(r => r.map(x => { const m = x.match(/^(.*?) \((.*)\)$/); return m ? `${D(m[1])} ${A(m[2])}` : x; }))) +
+    title('Adverbien der Zeit (ظروف الزمان)', true) + pairs([['vorgestern', 'أول أمس'], ['gestern', 'أمس'], ['heute', 'اليوم'], ['morgen', 'غداً'], ['übermorgen', 'بعد غد'], ['täglich', 'يومياً'], ['wöchentlich', 'أسبوعياً'], ['monatlich', 'شهرياً'], ['jährlich', 'سنوياً']]) +
+    title('Häufigkeit (ظروف التكرار)', true) + table(['الظرف', 'المعنى', 'النسبة'], [
+      ['immer', 'دائماً', '100%'], ['fast immer', 'تقريباً دائماً', '90%'], ['meistens', 'غالباً', '80%'], ['häufig', 'كثيراً', '70%'], ['oft', 'عادةً', '60%'],
+      ['ab und zu', 'من حين لآخر', '50%'], ['manchmal', 'أحياناً', '40%'], ['selten', 'نادراً', '10%'], ['fast nie', 'تقريباً أبداً', '5%'], ['nie', 'أبداً', '0%']
+    ].map(([d, a, p]) => [D(d), a, `<b dir="ltr" style="color:var(--accent);">${p}</b>`])) +
+    title('لفظ خاص (كلمات أجنبية الأصل)', true) + table(['الكلمة', 'المعنى', 'اللفظ'], [
+      ['Ferien', 'عطلة', 'فيرين'], ['Patient', 'مريض', 'باتسينت'], ['Handy', 'موبايل', 'هيندي'], ['Ski', 'زلاجة', 'شي'], ['Familie', 'عائلة', 'فاميليه']
+    ].map(([d, a, p]) => [D(d), a, `<b>${p}</b>`])) +
+    title('📖 Lesetext: نص للقراءة', true) +
+    card('', `<p class="g-text">${D('Hallo! Ich bin Tom Maier. Ich bin 13 (dreizehn) Jahre alt und Schüler. In der Schule mag ich besonders Englisch, Französisch und Sport. Meine Lehrer sind sehr nett. Ich wohne in Stuttgart. Ich habe ein Handy! Die Handynummer ist 1234/567890. Meine Hobbys sind Fußball, Schwimmen und Computerspiele. Mein Vater ist Zahnarzt von Beruf, meine Mutter ist Zahnärztin von Beruf. Meine Eltern haben eine Zahnarztpraxis in der Königstraße in Stuttgart. Ich habe einen Bruder und eine Schwester. Mein Bruder ist 20 (zwanzig) Jahre alt und möchte auch Zahnarzt werden. Er studiert Zahnmedizin. Meine Schwester möchte Tierärztin werden. Sie studiert nicht, denn sie ist 16 (sechzehn) Jahre alt.').replace('class="de"', 'class="de plain"')}</p>`) +
+    pairs([['der Schüler', 'طالب المدرسة'], ['die Schule', 'المدرسة'], ['besonders', 'خصوصاً'], ['der Lehrer', 'معلم (الجمع نفسه)'], ['nett', 'لطيف'], ['sehr', 'جداً'], ['Meine Lehrer sind …', 'أساتذتي يكونون …'], ['wohnen', 'يسكن'], ['der Zahnarzt', 'طبيب أسنان'], ['die Zahnärztin', 'طبيبة أسنان'], ['die Zahnarztpraxis', 'عيادة طب الأسنان'], ['der Bruder', 'أخ'], ['die Schwester', 'أخت'], ['möchten', 'يرغب'], ['werden', 'يصبح'], ['studieren', 'يدرس في الجامعة أو المعهد'], ['die Tierärztin', 'طبيبة بيطرية']]);
+
+  // ---------------------------------------------------------------
+  // 12) أساسيات: ألمانيا، الكيبورد، الأصوات
+  // ---------------------------------------------------------------
+  const LAENDER = [['Baden-Württemberg', 'BW'], ['Bayern', 'BY'], ['Berlin', 'BE'], ['Brandenburg', 'BB'], ['Bremen', 'HB'], ['Hamburg', 'HH'], ['Hessen', 'HE'], ['Mecklenburg-Vorpommern', 'MV'], ['Niedersachsen', 'NI'], ['Nordrhein-Westfalen', 'NW'], ['Rheinland-Pfalz', 'RP'], ['Saarland', 'SL'], ['Sachsen', 'SN'], ['Sachsen-Anhalt', 'ST'], ['Schleswig-Holstein', 'SH'], ['Thüringen', 'TH']];
+  const IPA = [['[p]', 'Papier', 'bilabial', 'Plosiv', 0], ['[b]', 'aber', 'bilabial', 'Plosiv', 1], ['[m]', 'Mutter', 'bilabial', 'Nasal', 1], ['[f]', 'Eifer', 'labiodental', 'Frikativ', 0], ['[v]', 'Wasser', 'labiodental', 'Frikativ', 1], ['[t]', 'Auto', 'alveolar', 'Plosiv', 0], ['[s]', 'Kuss', 'alveolar', 'Frikativ', 0], ['[d]', 'du', 'alveolar', 'Plosiv', 1], ['[n]', 'nein', 'alveolar', 'Nasal', 1], ['[z]', 'Sohn', 'alveolar', 'Frikativ', 1], ['[l]', 'Liebe', 'alveolar', 'Lateraler Approximant', 1], ['[ʃ]', 'schön', 'postalveolar', 'Frikativ', 0], ['[ç]', 'ich', 'palatal', 'Frikativ', 0], ['[j]', 'ja', 'palatal', 'Approximant', 1], ['[k]', 'Kind', 'velar', 'Plosiv', 0], ['[x]/[χ]', 'Buch', 'velar/uvular', 'Frikativ', 0], ['[g]', 'gut', 'velar', 'Plosiv', 1], ['[ŋ]', 'lang', 'velar', 'Nasal', 1], ['[ʁ]', 'rot', 'uvular', 'Frikativ', 1], ['[ʔ]', 'beachten', 'glottal', 'Plosiv', 0], ['[h]', 'Hand', 'glottal', 'Frikativ', 0]];
+  const secBasics = () => title('🇩🇪 Bundesländer: الولايات الألمانية الـ 16') +
+    table(['#', 'Bundesland', 'Kfz-Kennzeichen (رمز لوحة السيارة)'], LAENDER.map(([l, k], i) => [i + 1, D(l), `<b dir="ltr" style="color:var(--accent);">${k}</b>`]), { center: true }) +
+    title('⌨️ كيف أكتب الأحرف الخاصة على الكمبيوتر؟', true) +
+    note('اضغط مطولاً على <b dir="ltr">Alt</b> واكتب الرقم من لوحة الأرقام الجانبية (NumPad) ثم ارفع إصبعك عن Alt.') +
+    table(['الحرف الكبير', 'Alt +', 'الحرف الصغير', 'Alt +'], [
+      ['<b>Ä</b>', '<span dir="ltr">0196</span>', '<b>ä</b>', '<span dir="ltr">0228</span>'],
+      ['<b>Ö</b>', '<span dir="ltr">0214</span>', '<b>ö</b>', '<span dir="ltr">0246</span>'],
+      ['<b>Ü</b>', '<span dir="ltr">0220</span>', '<b>ü</b>', '<span dir="ltr">0252</span>'],
+      ['', '', '<b>ß</b>', '<span dir="ltr">0223</span>']
+    ], { center: true }) +
+    card('Das deutsche Alphabet hat:', `➢ 26 ${D('Buchstaben')}<br>➢ 3 ${D('Umlaute')}: Ä/ä · Ö/ö · Ü/ü<br>➢ ${D('Eszett')} oder ${D('scharfes S')}: ß = ss<p style="margin-top:6px;">${D('der Buchstabe')} ${A('الحرف')} · ${D('das Wort')} ${A('الكلمة')} · ${D('der Satz')} ${A('الجملة')}</p>`) +
+    title('🔤 الحروف والأصوات والمقاطع', true) +
+    card('Buchstaben, Laute und Silben',
+      `<p>${D('Schule')} = 6 Buchstaben · <span dir="ltr">/ʃuːlə/</span> = 4 Laute · ${D('Schu·le', 'Schule')}: zwei Silben</p>
+       <p>${D('Buch')} = 4 Buchstaben · <span dir="ltr">/buːx/</span> = 3 Laute · ${D('Buch')}: eine Silbe</p>
+       <p style="margin-top:8px;"><b>Anlaut</b> (صوت البداية) · <b>Inlaut</b> (صوت الوسط) · <b>Auslaut</b> (صوت النهاية)</p>
+       <p>${D('Buch')} <span dir="ltr">/b uː x/</span>: B = Anlaut · u = Inlaut · ch = Auslaut</p>
+       <p>${D('Gesundheit')} <span dir="ltr">/ɡəˈzʊntˌhaɪ̯t/</span>: كلمة مركبة من مقطعين، لكل منهما Anlaut و Auslaut. لذلك d في ${D('gesund')} تُلفظ <b>t</b> (Auslaut)، و h في ${D('heit')} تُلفظ لأنها Anlaut.</p>`) +
+    card('ملاحظات متفرقة',
+      `<p>1) حرف <b dir="ltr">h</b> يُلفظ فقط في بداية المقطع (Anlaut): ${D('Hund')} ✅ · ${D('Kuh')} و ${D('Zahn')}: لا يُلفظ ☹</p>
+       <p>2) حرف <b dir="ltr">r</b> لا يُلفظ (يصبح شبه ألف) في نهاية المقطع: ${D('Fahrer')}</p>
+       <p>3) اجتماع <b dir="ltr">n + g</b> له لفظ خاص رمزه <span dir="ltr">/ŋ/</span>: ${D('der Junge')} <span dir="ltr">/ˈjʊŋə/</span> · ${D('Schlange')} <span dir="ltr">/ˈʃlaŋə/</span></p>
+       <p>4) حروف العلة (Vokale): <b dir="ltr">a, e, i, o, u, ä, ö, ü, y</b>. الحرف <b dir="ltr">Y</b> حرف علة في ${D('Baby')} وحرف صحيح في ${D('Yoga')}.</p>`) +
+    title('📊 Die Konsonanten im Deutschen (جدول IPA)', true) + note(D('Die deutsche Sprache umfasst folgende Konsonanten:') + ' ' + A('تضم اللغة الألمانية الحروف الصحيحة التالية:')) +
+    table(['IPA-Zeichen', 'Beispiel', 'Artikulationsort', 'Artikulationsart', 'Stimmbeteiligung'],
+      IPA.map(([i, b, o, a, s]) => [`<b dir="ltr" style="color:var(--accent);">${i}</b>`, D(b), `<span dir="ltr">${o}</span>`, `<span dir="ltr">${a}</span>`, s ? '<span style="color:var(--green);">stimmhaft (مجهور)</span>' : '<span style="color:var(--red);">stimmlos (مهموس)</span>'])) +
+    note(D('Durch Fremdwörter gelangen ins Deutsche gelegentlich auch weitere Konsonanten wie z. B. [ʒ] (Garage).') + '<br>عن طريق الكلمات الأجنبية دخلت الألمانية أحياناً أصوات إضافية مثل <span dir="ltr">[ʒ]</span> في ' + D('Garage') + '.');
+
+  // ---------------------------------------------------------------
+  // Registry + rendering
+  // ---------------------------------------------------------------
+  const SECTIONS = [
+    ['intro', '👋 التعارف', secIntro], ['fragen', '❓ أهم الأسئلة', secFragen], ['wortarten', '🧩 أقسام الكلام', secWortarten],
+    ['pronomen', '👤 الضمائر', secPronomen], ['konj', '🔁 التصريف', secKonj], ['kasus', '📦 الحالات والملكية', secKasus],
+    ['genus', '⚖️ الأجناس', secGenus], ['plural', '🔗 جمع -el', secPlural], ['wb', '📕 القاموس', secWB],
+    ['adj', '🎨 الصفات', secAdj], ['ws', '🗂 مفردات', secWS], ['basics', '🇩🇪 أساسيات', secBasics]
+  ];
+
+  function switchGrammarSub(id, btn) {
+    document.querySelectorAll('#sec-grammar .g-sub').forEach(s => s.classList.toggle('active', s.id === 'gsub-' + id));
+    document.querySelectorAll('#sec-grammar .g-tab').forEach(t => { const on = t.dataset.g === id; t.classList.toggle('active', on); t.setAttribute('aria-selected', on); });
+    if (btn) btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    try { localStorage.setItem('grammarSub', id); } catch (e) {}
+  }
+  window.switchGrammarSub = switchGrammarSub;
+
+  // --- Artikel trainer ---
+  let artOrder = [];
+  function renderArt(shuffle) {
+    artOrder = ART_EX.map((_, i) => i);
+    if (shuffle) for (let i = artOrder.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [artOrder[i], artOrder[j]] = [artOrder[j], artOrder[i]]; }
+    document.getElementById('ga-list').innerHTML = artOrder.map(i => `<div class="g-ex-row" data-i="${i}"><span class="w" dir="ltr">____ ${D(ART_EX[i][0])}</span><span class="g-btns">${['der', 'die', 'das'].map(a => `<button class="g-btn" type="button" data-art="${a}">${a}</button>`).join('')}</span><span class="fb"></span></div>`).join('');
+    updArt();
+  }
+  function updArt() {
+    const rows = document.querySelectorAll('#ga-list .g-ex-row');
+    document.getElementById('ga-score').textContent = [...rows].filter(r => r.classList.contains('ok')).length;
+    document.getElementById('ga-done').textContent = [...rows].filter(r => r.classList.contains('ok') || r.classList.contains('bad')).length;
+  }
+  function answerRow(row, chosen, correct, okText) {
+    const right = chosen === correct;
+    row.classList.add(right ? 'ok' : 'bad');
+    row.querySelectorAll('.g-btn').forEach(b => {
+      b.disabled = true;
+      if (b.textContent === correct) b.classList.add('pick-ok');
+      else if (b.textContent === chosen) b.classList.add('pick-bad');
+    });
+    row.querySelector('.fb').innerHTML = (right ? '✓ صحيح: ' : '✗ الصحيح: ') + okText;
+  }
+
+  // --- Konjugation drill ---
+  function renderDrill() {
+    const v = document.getElementById('gk-verb').value;
+    document.getElementById('gk-form').innerHTML = PR.map((p, i) => `<div><label class="g-label" for="gk-${i}" dir="ltr" style="text-align:left;">${p}</label><input class="g-input" id="gk-${i}" autocomplete="off" autocapitalize="off" spellcheck="false" data-ans="${V[v][1].split(' ')[i]}"><div class="g-hint" id="gk-h${i}"></div></div>`).join('');
+    document.getElementById('gk-res').textContent = '';
+  }
+  function checkDrill(show) {
+    let ok = 0;
+    PR.forEach((_, i) => {
+      const inp = document.getElementById('gk-' + i), ans = inp.dataset.ans, h = document.getElementById('gk-h' + i);
+      if (show) inp.value = ans;
+      const val = inp.value.trim().toLowerCase().replace(/ss/g, 'ß'), good = ans.toLowerCase().replace(/ss/g, 'ß');
+      const right = val === good;
+      inp.classList.toggle('ok', right); inp.classList.toggle('bad', !right && inp.value.trim() !== '');
+      h.textContent = right || inp.value.trim() === '' ? (inp.value.trim() === '' && !show ? 'اكتب التصريف' : '') : '✗ ' + ans;
+      if (right) ok++;
+    });
+    const r = document.getElementById('gk-res');
+    r.textContent = show ? '' : `${ok} / 6 ${ok === 6 ? '🎉 ممتاز!' : ''}`;
+    r.style.color = ok === 6 ? 'var(--green)' : 'var(--text2)';
+  }
+
+  function introSay() {
+    const n = document.getElementById('gi-name').value.trim() || '…', l = document.getElementById('gi-land').value.trim() || '…', s = document.getElementById('gi-spr').value.trim() || '…';
+    const t = `Guten Tag. Mein Name ist ${n}. Ich komme aus ${l}. Ich spreche ${s}.`;
+    document.getElementById('gi-out').textContent = t;
+    if (typeof speak === 'function') speak(t);
+  }
+
+  function initGrammar() {
+    const root = document.getElementById('sec-grammar');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+    let saved = 'intro';
+    try { saved = localStorage.getItem('grammarSub') || 'intro'; } catch (e) {}
+    if (!SECTIONS.some(s => s[0] === saved)) saved = 'intro';
+    document.getElementById('g-tabs').innerHTML = SECTIONS.map(([id, label]) => `<button class="g-tab" type="button" role="tab" data-g="${id}">${label}</button>`).join('');
+    document.getElementById('g-body').innerHTML = SECTIONS.map(([id, , fn]) => `<div class="g-sub" id="gsub-${id}" role="tabpanel">${fn()}</div>`).join('');
+    renderArt(false);
+    renderDrill();
+    switchGrammarSub(saved);
+
+    root.addEventListener('click', e => {
+      const tab = e.target.closest('.g-tab');
+      if (tab) return switchGrammarSub(tab.dataset.g, tab);
+      const art = e.target.closest('[data-art]');
+      if (art) { const row = art.closest('.g-ex-row'), x = ART_EX[+row.dataset.i]; answerRow(row, art.dataset.art, x[1], `<b class="${artCls(x[1])}">${x[1]}</b> ${esc(x[0])} (${x[2]})`); updArt(); if (typeof speak === 'function') speak(x[1] + ' ' + x[0]); return; }
+      const pr = e.target.closest('[data-pron]');
+      if (pr) { const row = pr.closest('.g-ex-row'), x = PRON_EX[+row.dataset.i]; answerRow(row, pr.dataset.pron, x.a, `<span dir="ltr">${esc(x.why)}</span>`); if (typeof speak === 'function') speak(x.s.replace('___', x.a)); document.getElementById('gp-score').textContent = document.querySelectorAll('#gp-list .g-ex-row.ok').length; return; }
+      const rs = e.target.closest('[data-reset]');
+      if (rs) {
+        if (rs.dataset.reset === 'art') renderArt(true);
+        else { document.querySelectorAll('#gp-list .g-ex-row').forEach(r => { r.className = 'g-ex-row'; r.querySelector('.fb').innerHTML = ''; r.querySelectorAll('.g-btn').forEach(b => { b.disabled = false; b.className = 'g-btn'; }); }); document.getElementById('gp-score').textContent = '0'; }
+        return;
+      }
+      if (e.target.id === 'gk-check') return checkDrill(false);
+      if (e.target.id === 'gk-show') return checkDrill(true);
+      if (e.target.id === 'gi-say') return introSay();
+      if (e.target.id === 'gw-all' || e.target.id === 'gw-hide') { document.querySelectorAll('#gw-table tbody tr').forEach(r => r.dataset.rev = e.target.id === 'gw-all' ? '1' : '0'); return; }
+      const wbRow = e.target.closest('#gw-table tbody tr');
+      if (wbRow && !e.target.closest('.de')) { wbRow.dataset.rev = wbRow.dataset.rev === '1' ? '0' : '1'; return; }
+      const de = e.target.closest('[data-say]');
+      if (de && typeof speak === 'function') speak(de.dataset.say);
+    });
+    root.addEventListener('keydown', e => {
+      const de = e.target.closest && e.target.closest('[data-say]');
+      if (de && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); if (typeof speak === 'function') speak(de.dataset.say); }
+      if (e.target.classList && e.target.classList.contains('g-input') && e.target.id.startsWith('gk-') && e.key === 'Enter') checkDrill(false);
+    });
+    root.addEventListener('change', e => { if (e.target.id === 'gk-verb') renderDrill(); });
+  }
+  window.initGrammar = initGrammar;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initGrammar); else initGrammar();
+})();
+</script>
 </body>
 </html>
