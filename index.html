@@ -1191,6 +1191,35 @@
     transition: all 0.2s;
   }
   .save-file-btn:hover { background: #e0b530; transform: scale(1.03); }
+
+  /* ===== LESSONS TAB (A1-B1) ===== */
+  .ls-p { line-height:1.9; font-size:0.92rem; margin-bottom:10px; }
+  .ls-ex-row { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:6px 0; border-bottom:1px solid var(--border); }
+  .ls-ex-row:last-child { border-bottom:none; }
+  .ls-tools { display:grid; gap:10px; margin-bottom:6px; }
+  .ls-item { width:100%; display:flex; align-items:center; gap:10px; text-align:right; background:var(--surface); border:1.5px solid var(--border); border-radius:12px; padding:10px 12px; margin-bottom:7px; cursor:pointer; color:var(--text); font-family:'Tajawal',sans-serif; transition:border-color .15s, transform .1s; min-height:56px; }
+  .ls-item:hover, .ls-item:focus-visible { border-color:var(--accent); outline:none; }
+  .ls-item:active { transform:scale(0.99); }
+  .ls-n { min-width:30px; height:30px; border-radius:50%; background:var(--surface2); color:var(--accent); font-weight:800; display:flex; align-items:center; justify-content:center; font-size:0.85rem; flex-shrink:0; }
+  .ls-t { flex:1; display:flex; flex-direction:column; gap:2px; min-width:0; }
+  .ls-ar { font-weight:700; font-size:0.92rem; }
+  .ls-de { font-size:0.78rem; color:var(--accent2); text-align:left; }
+  .ls-lv { font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:6px; border:1.5px solid var(--lv, var(--accent)); color:var(--lv, var(--accent)); flex-shrink:0; }
+  .ls-done { font-size:0.75rem; color:var(--green); min-width:42px; text-align:left; flex-shrink:0; }
+  .ls-bar { height:6px; background:var(--surface2); border-radius:4px; margin-top:8px; overflow:hidden; }
+  .ls-bar span { display:block; height:100%; background:var(--green); border-radius:4px; transition:width .3s; }
+  .ls-head { display:flex; gap:12px; align-items:center; margin-bottom:14px; }
+  .ls-head .ls-de { font-size:1.05rem; font-weight:800; color:var(--accent); text-align:right; }
+  .ls-head .ls-ar { font-size:0.9rem; color:var(--text2); font-weight:500; }
+  .ls-num { color:var(--accent); font-weight:800; min-width:20px; }
+  .ls-gap { color:var(--accent); letter-spacing:1px; }
+  .ls-inrow { display:flex; gap:6px; width:100%; }
+  .ls-inrow .g-input { flex:1; }
+  .ls-chips { display:flex; flex-wrap:wrap; gap:6px; width:100%; }
+  .ls-chip { min-width:auto; font-weight:600; }
+  .ls-nav { display:flex; justify-content:space-between; gap:8px; margin-top:18px; flex-wrap:wrap; }
+  .ls-nav .g-btn { max-width:48%; white-space:normal; text-align:center; }
+  .ls-view .g-ex-row .w { flex:1; min-width:180px; }
   /* ===== GRAMMAR TAB (د. بلال الشريف - Grammatik A1/A2) ===== */
   .g-tabs { display:flex; gap:6px; overflow-x:auto; padding-bottom:8px; margin-bottom:16px; scrollbar-width:thin; border-bottom:1px solid var(--border); }
   .g-tabs::-webkit-scrollbar { height:4px; }
@@ -1298,6 +1327,9 @@
   <div class="tab" onclick="switchTab('grammar', this)">
     <span class="tab-icon">📘</span>القواعد
   </div>
+  <div class="tab" onclick="switchTab('lessons', this)">
+    <span class="tab-icon">📗</span>دروس A1-B1
+  </div>
   <div class="tab" onclick="switchTab('vocab', this)">
     <span class="tab-icon">📖</span>مفردات + ترجمة
   </div>
@@ -1335,6 +1367,9 @@
   <div class="g-tabs" id="g-tabs" role="tablist" aria-label="أقسام القواعد"></div>
   <div id="g-body"></div>
 </div>
+
+<!-- LESSONS TAB: دروس A1-B1 (lessons/*.js) -->
+<div id="sec-lessons" class="section"><div id="ls-root"></div></div>
 
 <!-- QUIZ TAB -->
 <div id="sec-quiz" class="section">
@@ -2291,7 +2326,7 @@
 
   <div style="text-align:center;margin-top:14px;padding:14px;background:var(--surface2);border-radius:12px;border:1px dashed var(--border);">
     <div style="font-size:0.88rem;color:var(--text2);margin-bottom:8px;">🔎 بدك تشوف القاموس الكامل بـ 600 كلمة؟</div>
-    <button onclick="switchTab('dictionary', document.querySelectorAll('.tab')[4])"
+    <button onclick="switchTab('dictionary', document.querySelectorAll('.tab')[5])"
       style="background:var(--accent);color:#000;border:none;border-radius:10px;padding:10px 20px;font-family:'Tajawal',sans-serif;font-size:0.88rem;font-weight:700;cursor:pointer;">
       📚 افتح القاموس الكامل
     </button>
@@ -3358,11 +3393,12 @@ function switchTab(name, clickedTab) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.getElementById('sec-' + name).classList.add('active');
   const tabs = document.querySelectorAll('.tab');
-  const names = ['letters', 'phonetics', 'grammar', 'vocab', 'dictionary', 'quiz', 'saved'];
+  const names = ['letters', 'phonetics', 'grammar', 'lessons', 'vocab', 'dictionary', 'quiz', 'saved'];
   const idx = names.indexOf(name);
   if (idx >= 0) tabs[idx].classList.add('active');
 
   if (name === 'grammar' && window.initGrammar) initGrammar();
+  if (name === 'lessons' && window.initLessons) initLessons();
   if (name === 'quiz') startQuiz();
   if (name === 'saved') { renderSaved(); updateProgress(); }
   if (name === 'vocab') { setTimeout(() => renderVocab(), 50); }
@@ -3390,7 +3426,7 @@ function switchSubTab(name, clickedTab) {
 
 // Fix tab click handlers
 document.querySelectorAll('.tab').forEach((tab, i) => {
-  const names = ['letters', 'phonetics', 'grammar', 'vocab', 'dictionary', 'quiz', 'saved'];
+  const names = ['letters', 'phonetics', 'grammar', 'lessons', 'vocab', 'dictionary', 'quiz', 'saved'];
   tab.onclick = () => switchTab(names[i], tab);
 });
 
@@ -5857,5 +5893,14 @@ setTimeout(() => {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initGrammar); else initGrammar();
 })();
 </script>
+<script src="lessons/part1-verben1.js"></script>
+<script src="lessons/part2-saetze-nomen.js"></script>
+<script src="lessons/part3-kasus.js"></script>
+<script src="lessons/part4-vergangenheit.js"></script>
+<script src="lessons/part5-praepositionen.js"></script>
+<script src="lessons/part6-adjektive-saetze.js"></script>
+<script src="lessons/part7-wortbildung.js"></script>
+<script src="lessons/part8-anhang.js"></script>
+<script src="lessons/app.js"></script>
 </body>
 </html>
