@@ -65,7 +65,7 @@
       if (b.table) {
         const t = b.table;
         const search = t.search ? `<input class="g-input ls-tsearch" type="search" placeholder="ابحث في الجدول... (Suche)" aria-label="بحث في الجدول" style="margin-bottom:8px;direction:rtl;text-align:right;">` : '';
-        return `${search}<div class="g-wrap"><table class="g-table"><thead><tr>${(t.head || []).map(h => `<th>${md(h)}</th>`).join('')}</tr></thead><tbody>${(t.rows || []).map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+        return `${search}<div class="g-wrap"><table class="g-table"><thead><tr>${(t.head || []).map(h => `<th dir="auto">${md(h)}</th>`).join('')}</tr></thead><tbody>${(t.rows || []).map(r => `<tr>${r.map(c => `<td dir="auto">${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
       }
       return '';
     }).join('');

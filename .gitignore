@@ -1,0 +1,4 @@
+# personal-only material (not for the public site)
+private/
+*.pdf
+.plugin-config/
