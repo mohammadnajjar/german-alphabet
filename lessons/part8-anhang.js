@@ -108,7 +108,7 @@ window.APPENDIX.push(
    "note": "تجد كل هذه الأنماط مفصّلة في قسم الأفعال الشاذة حسب الإيقاع ([[Ablautreihen]])."
   },
   {
-   "warn": "خطأ شائع: إضافة {{-te}} إلى الفعل الشاذ كأنه منتظم: (خطأ) [[schreibte]] (خطأ) [[gehte]] (خطأ) [[gegeht]]. الصحيح: [[schrieb]]، [[ging]]، [[gegangen]]. وانتبه أيضًا: في الأفعال التي تبدأ بـ [[be-]] و[[ver-]] و[[er-]] و[[ent-]] و[[emp-]] و[[ge-]] و[[unter-]] **لا نضيف** [[ge-]] في اسم المفعول: [[bekommen]] ← [[hat bekommen]]، [[vergessen]] ← [[hat vergessen]]."
+   "warn": "خطأ شائع: إضافة {{-te}} إلى الفعل الشاذ كأنه منتظم: (خطأ) [[schreibte]] (خطأ) [[gehte]] (خطأ) [[gegeht]]. الصحيح: [[schrieb]]، [[ging]]، [[gegangen]]. وانتبه أيضًا: في الأفعال التي تبدأ بـ [[be-]] و[[ver-]] و[[er-]] و[[ent-]] و[[emp-]] و[[ge-]] و[[unter-]] غير المنفصلة (مثل [[unterschreiben]]) **لا نضيف** [[ge-]] في اسم المفعول: [[bekommen]] ← [[hat bekommen]]، [[vergessen]] ← [[hat vergessen]]."
   },
   {
    "p": "في الأفعال **المنفصلة** مثل [[anfangen]] و[[aufstehen]] تدخل [[ge-]] بين البادئة والفعل: [[an-ge-fangen]] ← [[angefangen]]، [[auf-ge-standen]] ← [[aufgestanden]]. وفي المضارع والماضي البسيط تنتقل البادئة إلى آخر الجملة: [[Der Film fängt um acht Uhr an.]]"

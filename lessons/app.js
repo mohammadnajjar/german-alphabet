@@ -34,6 +34,26 @@
 
   const L = () => (window.LESSONS || []).slice().sort((a, b) => a.n - b.n);
   const AP = () => window.APPENDIX || [];
+  const DI = () => (window.DIAA || []).slice().sort((a, b) => a.n - b.n);
+  const SRC = k => k === 'lesson' ? L() : k === 'diaa' ? DI() : AP();
+  const fmtDur = s => s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '';
+  const GRAMMAR_NAMES = { intro: 'التعارف', fragen: 'أهم الأسئلة', wortarten: 'أقسام الكلام', pronomen: 'الضمائر', konj: 'التصريف', kasus: 'الحالات والملكية', genus: 'الأجناس', plural: 'جمع -el', wb: 'القاموس', adj: 'الصفات', ws: 'مفردات', basics: 'أساسيات' };
+  function relatedHtml(rel) {
+    if (!rel || !rel.length) return '';
+    const btns = rel.map(r => {
+      const [k, id] = r.split(':');
+      if (k === 'lesson') { const l = L().find(x => x.id === id); return l ? `<button class="g-btn" type="button" data-open="lesson:${id}">📗 ${l.n}. ${esc(fixWa(l.ar))}</button>` : ''; }
+      if (k === 'grammar' && GRAMMAR_NAMES[id]) return `<button class="g-btn" type="button" data-goto="grammar:${id}">📘 القواعد: ${GRAMMAR_NAMES[id]}</button>`;
+      if (k === 'app') { const a = AP().find(x => x.id === id); return a ? `<button class="g-btn" type="button" data-open="app:${id}">📎 ${esc(fixWa(a.ar))}</button>` : ''; }
+      if (['letters', 'phonetics', 'vocab', 'dictionary'].includes(k)) return `<button class="g-btn" type="button" data-goto="${k}:">${{ letters: '🔤 الحروف', phonetics: '🎵 الأصوات', vocab: '📖 المفردات', dictionary: '📚 القاموس' }[k]}</button>`;
+      return '';
+    }).join('');
+    return btns ? `<div class="section-title" style="margin-top:20px;">🔗 راجع نفس الموضوع في الموقع</div><div class="ls-rel">${btns}</div>` : '';
+  }
+  function videoHtml(it) {
+    return `<div class="ls-video"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(it.vid)}?rel=0" title="${esc(it.ar)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <p style="text-align:center;margin:8px 0 16px;"><a class="g-btn primary" style="display:inline-flex;align-items:center;text-decoration:none;" href="https://www.youtube.com/watch?v=${encodeURIComponent(it.vid)}&list=PLb4LszRKRuSHBbEHGYi8GJHaBAxwYhSnc" target="_blank" rel="noopener">▶ افتح الدرس على يوتيوب${it.dur ? ' (' + fmtDur(it.dur) + ')' : ''}</a></p>`;
+  }
 
   function renderBlocks(blocks) {
     return (blocks || []).map(b => {
@@ -96,27 +116,28 @@
 
   function exList() {
     if (!current) return [];
-    if (current.kind === 'lesson') return (L().find(x => x.id === current.id) || {}).ex || [];
-    return (AP().find(x => x.id === current.id) || {}).ex || [];
+    return (SRC(current.kind).find(x => x.id === current.id) || {}).ex || [];
   }
 
   function openItem(kind, id) {
-    const list = kind === 'lesson' ? L() : AP();
+    const list = SRC(kind);
     const idx = list.findIndex(x => x.id === id);
     const it = list[idx];
     if (!it) return renderList();
     current = { kind, id };
     store.set('lessonsLast', current);
     const prev = list[idx - 1], next = list[idx + 1];
-    const lv = it.level ? `<span class="ls-lv" style="--lv:${LV_COLOR[it.level] || 'var(--accent)'}">${it.level}</span>` : '<span class="ls-lv">📎</span>';
+    const lv = kind === 'diaa' ? '<span class="ls-lv" style="--lv:#FF6B6B">🎬</span>' : it.level ? `<span class="ls-lv" style="--lv:${LV_COLOR[it.level] || 'var(--accent)'}">${it.level}</span>` : '<span class="ls-lv">📎</span>';
     const nav = `<div class="ls-nav">
         ${prev ? `<button class="g-btn" type="button" data-open="${kind}:${prev.id}">→ ${esc(fixWa(prev.ar))}</button>` : '<span></span>'}
         ${next ? `<button class="g-btn" type="button" data-open="${kind}:${next.id}">${esc(fixWa(next.ar))} ←</button>` : '<span></span>'}
       </div>`;
     document.getElementById('ls-root').innerHTML = `<div class="ls-view">
       <button class="g-btn" type="button" data-ls="back" style="margin-bottom:12px;">→ كل الدروس</button>
-      <div class="ls-head">${lv}<div><div class="ls-de" dir="ltr">${it.n ? it.n + '. ' : ''}${esc(it.de)}</div><div class="ls-ar">${esc(fixWa(it.ar))}</div></div></div>
+      <div class="ls-head">${lv}<div><div class="ls-de" dir="ltr">${kind === 'diaa' ? 'Deutsch mit Diaa ' + it.n + ': ' : it.n ? it.n + '. ' : ''}${esc(it.de)}</div><div class="ls-ar">${esc(fixWa(it.ar))}</div></div></div>
+      ${kind === 'diaa' ? videoHtml(it) : ''}
       ${renderBlocks(it.blocks)}
+      ${relatedHtml(it.related)}
       ${renderEx(it.ex)}
       <div class="ls-result g-note" aria-live="polite" style="text-align:center;">${it.ex && it.ex.length ? 'حلّ كل التمارين لتظهر نتيجتك.' : ''}</div>
       ${nav}
@@ -128,13 +149,18 @@
   function renderList() {
     current = null;
     store.set('lessonsLast', null);
-    const ls = L(), ap = AP();
+    const ls = L(), ap = AP(), di = DI();
     const q = (document.getElementById('ls-search') || {}).value || '';
     const match = it => !q || norm(it.de + ' ' + it.ar).includes(norm(q)) || String(it.n) === q.trim();
     const doneCount = ls.filter(x => done[x.id] != null).length;
-    const chips = [['all', 'الكل'], ['A1', 'A1'], ['A2', 'A2'], ['B1', 'B1'], ['app', '📎 ملاحق']].map(([k, t]) => `<button class="g-btn ls-filter${filter === k ? ' pick-ok' : ''}" type="button" data-filter="${k}">${t}</button>`).join('');
+    const chips = [['all', 'الكل'], ['A1', 'A1'], ['A2', 'A2'], ['B1', 'B1'], ['app', '📎 ملاحق'], ['diaa', '🎬 ضياء A1']].map(([k, t]) => `<button class="g-btn ls-filter${filter === k ? ' pick-ok' : ''}" type="button" data-filter="${k}">${t}</button>`).join('');
     let body = '';
-    if (filter !== 'app') {
+    if ((filter === 'all' || filter === 'diaa') && di.length) {
+      const items = di.filter(match);
+      if (items.length) body += `<div class="section-title" style="margin-top:16px;">🎬 دقائق ألمانية مع ضياء عبد الله: مستوى A1 <span class="g-ar" style="font-size:0.8rem;">(${di.length} فيديو مع ملخص)</span></div>` +
+        items.map(x => `<button class="ls-item" type="button" data-open="diaa:${x.id}"><span class="ls-n" style="color:#FF6B6B;">${x.n}</span><span class="ls-t"><span class="ls-ar">${esc(fixWa(x.ar))}</span><span class="ls-de" dir="ltr">${esc(x.de)}${x.dur ? ' · ' + fmtDur(x.dur) : ''}</span></span><span class="ls-done">${done[x.id] != null ? '✓ ' + done[x.id] + '%' : ''}</span></button>`).join('');
+    }
+    if (filter !== 'app' && filter !== 'diaa') {
       GROUPS.forEach(([g, gar]) => {
         const items = ls.filter(x => x.group === g && (filter === 'all' || x.level === filter) && match(x));
         if (!items.length) return;
@@ -170,6 +196,15 @@
 
     root.addEventListener('click', e => {
       const t = e.target;
+      const gt = t.closest('[data-goto]');
+      if (gt) {
+        const [k, id] = gt.dataset.goto.split(':');
+        const names = ['letters', 'phonetics', 'grammar', 'lessons', 'vocab', 'dictionary', 'quiz', 'saved'];
+        if (typeof switchTab === 'function') switchTab(k, document.querySelectorAll('.tab')[names.indexOf(k)]);
+        if (k === 'grammar' && id && window.switchGrammarSub) { if (window.initGrammar) initGrammar(); switchGrammarSub(id); }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
       const op = t.closest('[data-open]');
       if (op) { const [k, id] = op.dataset.open.split(':'); return openItem(k, id); }
       const f = t.closest('[data-filter]');
